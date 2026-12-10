@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
 import { PRODUCTS } from "@/data/catalog";
-import { getProductByHandle } from "@/lib/catalog-service";
 import { ProductDetailView } from "@/components/ProductDetailView";
+import { getProductByHandle } from "@/lib/catalog-service";
+import { breadcrumbSchema, collectionPath, jsonLd, productMetadata, productPath, productSchema } from "@/lib/seo";
 
 interface ProductPageProps {
   params: Promise<{ handle: string }>;
@@ -12,21 +12,11 @@ export async function generateStaticParams() {
   return PRODUCTS.map((p) => ({ handle: p.handle }));
 }
 
-export async function generateMetadata({
-  params,
-}: ProductPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: ProductPageProps) {
   const { handle } = await params;
   const product = getProductByHandle(handle);
-  if (!product) return { title: "Product Not Found | AwadhMewa" };
-  return {
-    title: `${product.title} | AwadhMewa`,
-    description: product.description,
-    openGraph: {
-      title: `${product.title} — AwadhMewa`,
-      description: product.description,
-      images: [product.images[0]],
-    },
-  };
+  if (!product) notFound();
+  return productMetadata(product);
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -34,5 +24,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const product = getProductByHandle(handle);
   if (!product) notFound();
 
-  return <ProductDetailView product={product} />;
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: "Dry Fruits", path: collectionPath("dry-fruits") },
+    ...(product.categoryHandle !== "dry-fruits"
+      ? [{ name: product.category, path: collectionPath(product.categoryHandle) }]
+      : []),
+    { name: product.title, path: productPath(handle) },
+  ];
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(productSchema(product))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbSchema(crumbs))} />
+      <ProductDetailView product={product} />
+    </>
+  );
 }
