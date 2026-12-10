@@ -20,7 +20,7 @@ export function Footer() {
   return (
     <footer
       id="footer"
-      className="bg-[#260D46] text-white/90 pt-14 pb-8 mt-14 border-t-4 border-[#FECC09]"
+      className="bg-gradient-to-b from-[#6E1C1C] via-[#581212] to-[#3f0b0b] text-white/90 pt-14 pb-8 mt-14 border-t-4 border-[#FECC09]"
     >
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 pb-10 border-b border-white/10">
@@ -185,7 +185,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <div className="pt-6 pb-12 sm:pb-0 sm:pr-44 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
           <p>&copy; {new Date().getFullYear()} AwadhMewa Marketplace. All rights reserved.</p>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="px-2.5 py-1 rounded bg-white/10 text-white/80 font-medium">UPI</span>

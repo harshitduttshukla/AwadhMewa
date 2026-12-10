@@ -700,9 +700,9 @@ export function MarketplaceView({
 
         {/* Secondary Banner */}
         <section className="max-w-[1480px] mx-auto px-4 sm:px-6 py-4">
-          <div className="relative rounded-3xl overflow-hidden border border-[#EFE7DA] shadow-sm bg-gradient-to-r from-[#260D46] via-[#5d152f] to-[#8D2626] grid md:grid-cols-[1.25fr_1fr] items-center">
-            <div className="p-6 sm:p-10 text-white">
-              <span className="inline-block text-[10.5px] font-bold uppercase tracking-[0.16em] bg-[#FECC09] text-[#1C1C1C] px-3 py-1 rounded-full mb-3">
+          <div className="relative rounded-3xl overflow-hidden border border-[#EFE7DA] shadow-sm bg-gradient-to-r from-[#4b0e0e] via-[#6E1C1C] to-[#8D2626] grid md:grid-cols-[1.45fr_340px] items-stretch">
+            <div className="p-6 sm:p-10 text-white flex flex-col justify-center">
+              <span className="inline-block self-start text-[10.5px] font-bold uppercase tracking-[0.16em] bg-[#FECC09] text-[#1C1C1C] px-3 py-1 rounded-full mb-3">
                 Pooja, Wedding &amp; Festive Gifting
               </span>
               <h3 className="text-xl sm:text-3xl font-bold leading-snug">
@@ -715,17 +715,17 @@ export function MarketplaceView({
                 href={STORE_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] text-[#111] text-xs font-bold uppercase tracking-wider hover:brightness-95 transition"
+                className="inline-flex items-center self-start gap-2 px-5 py-2.5 rounded-full bg-[#25D366] text-[#111] text-xs font-bold uppercase tracking-wider hover:brightness-95 transition"
               >
                 <MessageCircle className="w-4 h-4" />
                 Enquire on WhatsApp
               </a>
             </div>
-            <div className="bg-[#f5efe6] p-4 sm:p-5 flex items-center justify-center">
+            <div className="bg-[#FBF6EE] p-4 sm:p-5 flex items-center justify-center border-t md:border-t-0 md:border-l border-[#EFE7DA]">
               <img
                 src={BRAND_ASSETS.mobileHeroBanner}
                 alt="AwadhMewa Premium Quality Dry Fruits & Pooja Gifting"
-                className="w-full max-h-[290px] object-contain rounded-2xl"
+                className="w-full max-h-[280px] object-contain rounded-2xl shadow-sm"
               />
             </div>
           </div>
@@ -734,7 +734,7 @@ export function MarketplaceView({
         {/* Customer Testimonials (mirrors #quotes_161233902002cf5900 .sft-card) */}
         <section className="bg-gradient-to-b from-white to-[#FBF6EE] py-14 mt-6">
           <div className="max-w-[1480px] mx-auto px-4 sm:px-6">
-            <div className="text-center mb-8">
+            <div className="flex flex-col items-center text-center mb-8">
               <span className="inline-flex items-center gap-2 text-[11.5px] font-bold tracking-[0.18em] uppercase text-[#b08a00] mb-2">
                 Verified UP &amp; Bihar Patrons
               </span>
