@@ -259,7 +259,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/products/cashew-whole-medium.png",
-      "/images/products/cashew-whole-medium-2.png"
+      "/images/collections/cashew-nuts-kaju.png"
     ],
     "variants": [
       {
@@ -316,7 +316,7 @@ export const PRODUCTS: Product[] = [
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/cashew-whole-medium-2.png",
+      "/images/products/cashew-whole-small.png",
       "/images/collections/cashew-nuts-kaju.png"
     ],
     "variants": [
@@ -375,7 +375,8 @@ export const PRODUCTS: Product[] = [
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/cashew-whole-premium.png"
+      "/images/products/cashew-whole-medium.png",
+      "/images/collections/cashew-nuts-kaju.png"
     ],
     "variants": [
       {
@@ -492,7 +493,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/cashew-nuts-kaju.png",
-      "/images/products/cashew-whole-medium-2.png"
+      "/images/products/cashew-whole-medium.png"
     ],
     "variants": [
       {
@@ -730,7 +731,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/cashew-nuts-kaju.png",
-      "/images/products/cashew-whole-medium-2.png"
+      "/images/products/cashew-whole-medium.png"
     ],
     "variants": [
       {
@@ -788,7 +789,8 @@ export const PRODUCTS: Product[] = [
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/cashew-chilta.png"
+      "/images/collections/cashew-nuts-kaju.png",
+      "/images/products/cashew-whole-small.png"
     ],
     "variants": [
       {
@@ -905,7 +907,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/almonds-badam.png",
-      "/images/products/badam-special-2.png"
+      "/images/products/badam-regular.png"
     ],
     "variants": [
       {
@@ -962,8 +964,8 @@ export const PRODUCTS: Product[] = [
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/badam-special.png",
-      "/images/products/badam-special-2.png"
+      "/images/products/badam-regular.png",
+      "/images/collections/almonds-badam.png"
     ],
     "variants": [
       {
@@ -1021,8 +1023,8 @@ export const PRODUCTS: Product[] = [
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/badam-special-2.png",
-      "/images/collections/almonds-badam.png"
+      "/images/collections/almonds-badam.png",
+      "/images/products/badam-regular.png"
     ],
     "variants": [
       {
@@ -1080,7 +1082,8 @@ export const PRODUCTS: Product[] = [
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/mamro-medium.png"
+      "/images/products/badam-regular.png",
+      "/images/collections/almonds-badam.png"
     ],
     "variants": [
       {
@@ -1138,7 +1141,8 @@ export const PRODUCTS: Product[] = [
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/mamro-small.png"
+      "/images/collections/almonds-badam.png",
+      "/images/products/badam-regular.png"
     ],
     "variants": [
       {
@@ -1195,8 +1199,8 @@ export const PRODUCTS: Product[] = [
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/mamro-medium.png",
-      "/images/products/mamro-small.png"
+      "/images/products/badam-regular.png",
+      "/images/collections/almonds-badam.png"
     ],
     "variants": [
       {
@@ -2638,7 +2642,7 @@ export const PRODUCTS: Product[] = [
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/red-dates-seedless.png"
+      "/images/collections/red-khajur-dates.png"
     ],
     "variants": [
       {
@@ -2752,8 +2756,7 @@ export const PRODUCTS: Product[] = [
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/collections/red-khajur-dates.png",
-      "/images/products/red-dates-seedless.png"
+      "/images/collections/red-khajur-dates.png"
     ],
     "variants": [
       {
@@ -2810,7 +2813,6 @@ export const PRODUCTS: Product[] = [
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/kharik.png",
       "/images/collections/dry-dates-kharik.png"
     ],
     "variants": [
@@ -2867,8 +2869,7 @@ export const PRODUCTS: Product[] = [
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/collections/dry-dates-kharik.png",
-      "/images/products/kharik.png"
+      "/images/collections/dry-dates-kharik.png"
     ],
     "variants": [
       {

@@ -103,7 +103,7 @@ export function Header({
         }`}
       >
         {/* Top Announcement Bar */}
-        <div className="sf-ann-sheen relative overflow-hidden bg-[#6E1C1C] text-white/95 h-[32px] sm:h-[34px] text-[12px] sm:text-[12.5px]">
+        <div className="am-ann-sheen relative overflow-hidden bg-[#6E1C1C] text-white/95 h-[32px] sm:h-[34px] text-[12px] sm:text-[12.5px]">
           <div className="max-w-[1480px] mx-auto px-3 sm:px-6 h-full grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-4">
             <div className="hidden lg:flex items-center gap-4">
               <a
@@ -125,7 +125,7 @@ export function Header({
             </div>
 
             <div className="flex items-center justify-center gap-2 sm:gap-2.5 min-w-0 font-medium">
-              <span className="sf-truck-drive text-[#FECC09] shrink-0">
+              <span className="am-truck-drive text-[#FECC09] shrink-0">
                 <Truck className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
               </span>
               <p className="truncate tracking-[0.02em] text-[11px] sm:text-[12.5px]">
