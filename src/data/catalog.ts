@@ -11,13 +11,11 @@ export const BRAND_ASSETS = {
 
 export const STORE_INFO = {
   brandName: "AwadhMewa",
-  tagline: "Sacred Purity of Awadh — Shuddh Dry Fruits, Panchmeva & Festive Gifting",
   phone: "+91-6388293612",
   phoneAlt: "+91 6388293612",
   whatsappNumber: "916388293612",
   whatsappUrl: "https://wa.me/916388293612?text=Namaste%20AwadhMewa!%20I%20would%20like%20to%20order%20dry%20fruits.",
-  freeShippingThreshold: 1500,
-  shippingBanner: "Free Delivery over INR 1,500 across Ayodhya, Lucknow, UP & Bihar",
+  demoShipping: { freeThreshold: 1500, fee: 80 },
   stores: [
     {
       name: "Ayodhya Dham, UP",
@@ -34,150 +32,139 @@ export const STORE_INFO = {
   ],
 };
 
-export const COLLECTIONS: Collection[] = [
+export const COLLECTIONS: Omit<Collection, "productCount">[] = [
   {
     "handle": "dry-fruits",
     "title": "All Dry Fruits",
-    "subtitle": "Complete Range",
-    "description": "Hand-picked almonds, cashews, pistachios, walnuts, raisins, figs & dates.",
-    "image": "/images/collections/dry-fruits.jpg",
-    "productCount": 59
+    "subtitle": "Complete Catalogue",
+    "description": "Shop the full Awadh Mewa catalogue of nuts, dried fruit, mixes and spices. Compare pack weights and prices and send your selection on WhatsApp.",
+    "image": "/images/collections/dry-fruits.jpg"
   },
   {
     "handle": "cashew-nuts-kaju",
     "title": "Cashew Nuts (Kaju)",
-    "subtitle": "W180 to Roasted",
-    "description": "Whole, split, tukda & flavour-roasted Konkan and Goan cashews.",
-    "image": "/images/collections/cashew-nuts-kaju.png",
-    "productCount": 11
+    "subtitle": "Whole, Split & Roasted",
+    "description": "Buy cashew nuts online from Awadh Mewa. Compare W180 jumbo whole kaju, split fadcha, broken tukda and savoury roasted cashews.",
+    "image": "/images/collections/cashew-nuts-kaju.png"
   },
   {
     "handle": "almonds-badam",
     "title": "Almonds (Badam)",
-    "subtitle": "California & Mamra",
-    "description": "Daily soaking California almonds & high-oil Kashmiri/Iranian Mamra.",
-    "image": "/images/collections/almonds-badam.png",
-    "productCount": 8
+    "subtitle": "Mamra & California Almonds",
+    "description": "Buy almonds online from Awadh Mewa. Compare regular, medium and jar-packed Mamra badam, California almonds and sliced badam. Choose 250 g, 500 g or 1 kg packs.",
+    "image": "/images/collections/almonds-badam.png"
   },
   {
     "handle": "pista",
-    "title": "Pista (Salted & Pishori)",
-    "subtitle": "Iranian Harvest",
-    "description": "Naturally opened roasted salted pistachios & aromatic Pishori kernels.",
-    "image": "/images/collections/pista.png",
-    "productCount": 3
+    "title": "Pistachios (Pista)",
+    "subtitle": "Salted & Pishori",
+    "description": "Buy pistachios online from Awadh Mewa. Compare medium and extra-large salted pista, or browse Pishori pistachio kernels.",
+    "image": "/images/collections/pista.png"
   },
   {
     "handle": "green-pista",
-    "title": "Green Pista",
-    "subtitle": "Unshelled Kernels",
-    "description": "Emerald green shelled pistachio kernels & dessert slivers.",
-    "image": "/images/collections/green-pista.jpg",
-    "productCount": 3
+    "title": "Green Pista Kernels",
+    "subtitle": "Whole & Sliced",
+    "description": "Compare shelled green pistachios, jumbo green kernels and sliced pista for mithai, baking and desserts.",
+    "image": "/images/collections/green-pista.jpg"
   },
   {
     "handle": "raisins-kismis",
-    "title": "Raisins (Kismis)",
-    "subtitle": "Indian & Afghan",
-    "description": "Sun-dried golden Sangli kishmish and honey-sweet Afghan raisins.",
-    "image": "/images/collections/raisins-kismis.png",
-    "productCount": 3
+    "title": "Raisins (Kishmish)",
+    "subtitle": "Golden, Green & Black",
+    "description": "Buy kishmish online from Awadh Mewa. Compare Indian and golden raisins, green Afghan kishmish, and black seedless or seeded raisins and munakka.",
+    "image": "/images/collections/raisins-kismis.png"
   },
   {
     "handle": "black-grapes",
-    "title": "Black Grapes & Munnaka",
-    "subtitle": "Seedless & Abjosh",
-    "description": "Iron-rich jumbo black raisins and traditional Afghan Munnaka.",
-    "image": "/images/collections/black-grapes.png",
-    "productCount": 3
+    "title": "Black Raisins & Munakka",
+    "subtitle": "Seedless & Seeded",
+    "description": "Browse black seedless kishmish, seeded black kishmish and munakka abjosh.",
+    "image": "/images/collections/black-grapes.png"
   },
   {
     "handle": "walnuts-akhrot",
     "title": "Walnuts (Akhrot)",
-    "subtitle": "Kashmiri & Chilean",
-    "description": "Snow-white whole halves, broken kernels & paper-shell Kagzi walnuts.",
-    "image": "/images/collections/walnuts-akhrot.png",
-    "productCount": 4
+    "subtitle": "In-Shell, Halves & Pieces",
+    "description": "Buy walnuts online from Awadh Mewa. Compare thin-shelled Kagzi akhrot, whole walnut halves and broken walnut kernels.",
+    "image": "/images/collections/walnuts-akhrot.png"
   },
   {
     "handle": "dry-figs-anjeer",
-    "title": "Dry Figs (Anjeer)",
-    "subtitle": "Afghani & Turkish",
-    "description": "Fibre-rich sun-dried Anjeer in regular, premium & jumbo crowns.",
-    "image": "/images/collections/dry-figs-anjeer.png",
-    "productCount": 3
+    "title": "Dried Figs (Anjeer)",
+    "subtitle": "Regular, Premium & Jumbo",
+    "description": "Buy anjeer online from Awadh Mewa. Browse regular chewy dried figs, soft premium anjeer and jumbo anjir in three pack sizes.",
+    "image": "/images/collections/dry-figs-anjeer.png"
   },
   {
     "handle": "apricot-zardalu",
-    "title": "Apricot (Zardalu)",
-    "subtitle": "Turkish & Ladakh",
-    "description": "Soft pitted Turkish apricots and tangy traditional Jardalu.",
-    "image": "/images/collections/apricot-zardalu.jpg",
-    "productCount": 2
+    "title": "Dried Apricots (Jardalu)",
+    "subtitle": "Turkish Apricots & Jardalu",
+    "description": "Compare pitted dried Turkish apricots with traditional dried jardalu, also called khubani.",
+    "image": "/images/collections/apricot-zardalu.jpg"
+  },
+  {
+    "handle": "dates-khajur",
+    "title": "Dates (Khajur)",
+    "subtitle": "Soft, Seedless & Dry Dates",
+    "description": "Buy dates online from Awadh Mewa. Compare Kimia, Ajwa and Mabroom khajur, pitted seedless dates and whole or seedless dry dates (kharik).",
+    "image": "/images/collections/black-dates.png"
   },
   {
     "handle": "black-dates",
-    "title": "Black Dates (Khajur)",
+    "title": "Black Dates",
     "subtitle": "Kimia, Ajwa & Mabroom",
-    "description": "Soft melt-in-mouth Kimia, Medina Ajwa, Mabroom & seedless dates.",
-    "image": "/images/collections/black-dates.png",
-    "productCount": 4
+    "description": "Browse soft, dark dates including Kimia, Ajwa and Mabroom, plus soft seedless dates.",
+    "image": "/images/collections/black-dates.png"
   },
   {
     "handle": "red-khajur-dates",
-    "title": "Red Khajur (Dates)",
-    "subtitle": "Naturally Sweet",
-    "description": "Chewy caramel-rich pitted red dates.",
-    "image": "/images/collections/red-khajur-dates.png",
-    "productCount": 1
+    "title": "Red Dates",
+    "subtitle": "Seedless Red Khajur",
+    "description": "Find chewy, pitted red dates with a caramel-like flavour.",
+    "image": "/images/collections/red-khajur-dates.png"
   },
   {
     "handle": "dry-dates-kharik",
     "title": "Dry Dates (Kharik)",
     "subtitle": "Whole & Seedless",
-    "description": "Traditional sun-dried yellow Kharik for winter milk & vitality.",
-    "image": "/images/collections/dry-dates-kharik.png",
-    "productCount": 2
+    "description": "Choose whole yellow kharik or pitted dry date pieces.",
+    "image": "/images/collections/dry-dates-kharik.png"
   },
   {
     "handle": "saffron-kesar",
     "title": "Saffron (Kesar)",
-    "subtitle": "Kashmiri Mongra",
-    "description": "Pure A++ Pampore Kashmiri saffron threads.",
-    "image": "/images/collections/saffron-kesar.png",
-    "productCount": 1
+    "subtitle": "Mongra Threads",
+    "description": "Browse Mongra saffron threads in 1 g, 2 g and 5 g packs.",
+    "image": "/images/collections/saffron-kesar.png"
   },
   {
     "handle": "cardamom-elaichi",
     "title": "Cardamom (Elaichi)",
-    "subtitle": "Bold 8mm Green",
-    "description": "Fragrant Idukki green cardamom pods.",
-    "image": "/images/collections/cardamom-elaichi.png",
-    "productCount": 1
+    "subtitle": "Whole Green Pods",
+    "description": "Find whole green cardamom pods in the catalogue’s 8 mm size.",
+    "image": "/images/collections/cardamom-elaichi.png"
   },
   {
     "handle": "charoli",
     "title": "Charoli (Chironji)",
-    "subtitle": "Mithai Essential",
-    "description": "Crunchy nutty seeds for shrikhand, kheer & dry fruit mixes.",
-    "image": "/images/collections/charoli.png",
-    "productCount": 1
+    "subtitle": "Whole Seeds",
+    "description": "Find charoli seeds for shrikhand, kheer and festive sweets.",
+    "image": "/images/collections/charoli.png"
   },
   {
     "handle": "dryfruit-mix",
-    "title": "DryFruit Mix",
-    "subtitle": "Signature Blends",
-    "description": "Panchratna masala mix, roasted salted mix & daily vitality trail blends.",
-    "image": "/images/collections/dryfruit-mix.png",
-    "productCount": 3
+    "title": "Mixed Dry Fruits",
+    "subtitle": "Premium, Masala & Roasted",
+    "description": "Buy mixed dry fruits online from Awadh Mewa. Compare premium dry fruit mix, Panchratna masala mixed nuts and roasted salted mixed nuts.",
+    "image": "/images/collections/dryfruit-mix.png"
   },
   {
     "handle": "dried-fruits",
-    "title": "Dried Berries & Fruits",
-    "subtitle": "Cranberry & Blueberry",
-    "description": "Antioxidant-rich dried cranberries and whole blueberries.",
-    "image": "/images/collections/dried-fruits.jpg",
-    "productCount": 2
+    "title": "Dried Berries",
+    "subtitle": "Cranberries & Blueberries",
+    "description": "Buy dried berries online from Awadh Mewa. Compare tangy whole dried cranberries for trail mix or baking with sweeter whole dried blueberries for breakfast or muffins.",
+    "image": "/images/collections/dried-fruits.jpg"
   }
 ];
 
@@ -185,7 +172,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-001",
     "handle": "cashew-whole-small",
-    "title": "Kaju (Cashew) Regular",
+    "title": "Regular Whole Kaju (W320 Cashews)",
     "category": "Cashew Nuts (Kaju)",
     "categoryHandle": "cashew-nuts-kaju",
     "badge": "Best Seller",
@@ -193,7 +180,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 142,
     "origin": "Goa & Konkan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Crisp, naturally sweet whole W320-grade cashews hygienically packed for everyday snacking, sweets, and rich Indian gravies.",
+    "description": "W320 whole cashews for everyday snacking, kaju katli or grinding into a paste for gravies.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -243,7 +230,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-002",
     "handle": "cashew-whole-medium",
-    "title": "Kaju (Cashew) Medium",
+    "title": "Medium Whole Kaju (W240 Cashews)",
     "category": "Cashew Nuts (Kaju)",
     "categoryHandle": "cashew-nuts-kaju",
     "badge": "Popular",
@@ -251,7 +238,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 186,
     "origin": "Goa & Konkan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Hand-sorted W240 medium whole cashews with a creamy crunch and uniform ivory finish.",
+    "description": "W240 whole cashews are the medium option in this range. Use the whole kernels in pulao, sweets or a snack bowl.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -301,7 +288,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-003",
     "handle": "cashew-whole-large",
-    "title": "Kaju (Cashew) Large",
+    "title": "W180 Jumbo Kaju (Whole Cashews)",
     "category": "Cashew Nuts (Kaju)",
     "categoryHandle": "cashew-nuts-kaju",
     "badge": "Jumbo W180",
@@ -309,7 +296,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 214,
     "origin": "Mangalore & Goa",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Jumbo W180 whole cashews prized for festive gifting, rich gravies, and royal hospitality.",
+    "description": "W180 is the jumbo whole cashew in the Awadh Mewa range. Serve the large kernels whole or use them in festive sweets and gravies.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -360,7 +347,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-004",
     "handle": "cashew-whole-premium",
-    "title": "Kaju (Cashew) Premium",
+    "title": "Premium Whole Kaju",
     "category": "Cashew Nuts (Kaju)",
     "categoryHandle": "cashew-nuts-kaju",
     "badge": "Export Grade",
@@ -368,7 +355,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 98,
     "origin": "Mangalore",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Top-tier export-grade whole cashew kernels selected for maximum crunch and buttery aroma.",
+    "description": "Whole cashew kernels selected for a buttery flavour and firm crunch. Serve them whole for guests or use them in mithai.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -418,7 +405,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-005",
     "handle": "cashew-split",
-    "title": "Kaju Fadcha (Split Cashew)",
+    "title": "Kaju Fadcha (Split Cashew Nuts)",
     "category": "Cashew Nuts (Kaju)",
     "categoryHandle": "cashew-nuts-kaju",
     "badge": null,
@@ -426,7 +413,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 76,
     "origin": "Konkan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Clean two-piece split cashews ideal for kaju katli, pulao, halwa, and everyday cooking.",
+    "description": "Split cashew nuts are flat pieces that are easy to scatter over pulao or fold into halwa. They also work well for grinding into kaju katli.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -477,7 +464,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-006",
     "handle": "cashew-broken",
-    "title": "Kaju Tukda (Cashew Broken)",
+    "title": "Kaju Tukda (Broken Cashews)",
     "category": "Cashew Nuts (Kaju)",
     "categoryHandle": "cashew-nuts-kaju",
     "badge": "Value Pack",
@@ -485,7 +472,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 164,
     "origin": "Konkan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Fresh broken cashew pieces offering the same rich nutrition for smoothies, curries, and mithai.",
+    "description": "Kaju tukda is made up of broken cashew pieces. Use them where the nut is chopped or blended, such as curry bases, batters and mithai.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -536,7 +523,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-007",
     "handle": "cashew-roasted-salted",
-    "title": "Kaju (Cashew) Roasted Salted",
+    "title": "Roasted Salted Cashews",
     "category": "Cashew Nuts (Kaju)",
     "categoryHandle": "cashew-nuts-kaju",
     "badge": "Roasted",
@@ -544,7 +531,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 195,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Slow-roasted whole cashews lightly dusted with fine sea salt for guilt-free evening munching.",
+    "description": "Whole cashews roasted and salted for serving straight from the pack or adding to a savoury snack mix.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -604,7 +591,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 88,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Crunchy roasted cashews coated with freshly cracked Malabar black pepper.",
+    "description": "Roasted whole cashews seasoned with black pepper for a warm, peppery finish.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -656,7 +643,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-009",
     "handle": "pudina-kaju",
-    "title": "Pudina Kaju",
+    "title": "Pudina Kaju (Mint Cashews)",
     "category": "Cashew Nuts (Kaju)",
     "categoryHandle": "cashew-nuts-kaju",
     "badge": "Flavoured",
@@ -664,7 +651,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 64,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Zesty mint-spiced roasted cashews with a refreshing herbal punch.",
+    "description": "Roasted cashews with a mint seasoning. Serve them alongside tea or fold them into a savoury snack mix.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -715,7 +702,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-010",
     "handle": "peri-peri-kaju",
-    "title": "Peri Peri Kaju",
+    "title": "Peri Peri Kaju (Roasted Cashews)",
     "category": "Cashew Nuts (Kaju)",
     "categoryHandle": "cashew-nuts-kaju",
     "badge": "Spicy Hit",
@@ -723,7 +710,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 79,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Fiery, tangy peri-peri seasoned roasted cashews crafted for bold snack lovers.",
+    "description": "Roasted cashews with a tangy, hot peri peri seasoning for a spicier snack.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -774,7 +761,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-011",
     "handle": "cashew-chilta",
-    "title": "Chilta Kaju (Skin-On Cashew)",
+    "title": "Chilta Kaju (Skin-On Cashews)",
     "category": "Cashew Nuts (Kaju)",
     "categoryHandle": "cashew-nuts-kaju",
     "badge": null,
@@ -782,7 +769,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 52,
     "origin": "Goa",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Traditional skin-on roasted cashews retaining natural antioxidants and earthy flavour.",
+    "description": "Roasted cashews with their thin skins left on for an earthy flavour. Serve them as an alternative to peeled whole kaju.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -833,7 +820,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-012",
     "handle": "badam-regular",
-    "title": "Badam (Regular)",
+    "title": "Regular California Almonds (Badam)",
     "category": "Almonds (Badam)",
     "categoryHandle": "almonds-badam",
     "badge": "Best Seller",
@@ -841,7 +828,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 265,
     "origin": "California",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Nutritious California almonds rich in Vitamin E, protein, and dietary fibre for daily soaking.",
+    "description": "Whole California almonds for everyday snacking, soaking or blending into badam milk.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -891,7 +878,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-013",
     "handle": "badam-mini-spl",
-    "title": "Badam (Mini Special)",
+    "title": "Mini Special Almonds (Badam)",
     "category": "Almonds (Badam)",
     "categoryHandle": "almonds-badam",
     "badge": null,
@@ -899,7 +886,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 118,
     "origin": "California",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Sweet, crunchy bite-sized special grade almonds packed fresh in airtight pouches.",
+    "description": "Small whole almonds with a sweet, crunchy bite. Stir them into cereal or use them in baking without chopping larger kernels.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -949,7 +936,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-014",
     "handle": "badam-special",
-    "title": "Badam (Special)",
+    "title": "Special Nonpareil Almonds (Badam)",
     "category": "Almonds (Badam)",
     "categoryHandle": "almonds-badam",
     "badge": "Jumbo Grade",
@@ -957,7 +944,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 174,
     "origin": "California Nonpareil",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Large Nonpareil select almonds with thin skins and rich sweet nutty flavour.",
+    "description": "Large, thin-skinned Nonpareil almonds. Use the whole kernels on dessert platters or chop them for a textured garnish.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1008,7 +995,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-015",
     "handle": "badam-salted",
-    "title": "Badam (Salted)",
+    "title": "Roasted Salted Almonds (Badam)",
     "category": "Almonds (Badam)",
     "categoryHandle": "almonds-badam",
     "badge": "Roasted",
@@ -1016,7 +1003,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 131,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Oven-roasted crunchy almonds lightly tossed in rock salt for clean snacking.",
+    "description": "Whole almonds oven-roasted and tossed with rock salt for a ready-to-serve savoury snack.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1067,7 +1054,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-016",
     "handle": "mamro-medium",
-    "title": "Mamra Badam Medium",
+    "title": "Medium Mamra Badam",
     "category": "Almonds (Badam)",
     "categoryHandle": "almonds-badam",
     "badge": "High Oil",
@@ -1075,7 +1062,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 147,
     "origin": "Iran / Kashmir",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Authentic concave-shaped Mamra almonds renowned for high natural almond oil and brain nutrition.",
+    "description": "Medium Mamra almonds with concave kernels. Compare them with the regular unpolished Mamra or the jumbo jar.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1126,7 +1113,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-017",
     "handle": "mamro-small",
-    "title": "Mamra Badam Regular",
+    "title": "Regular Mamra Badam (Unpolished Almonds)",
     "category": "Almonds (Badam)",
     "categoryHandle": "almonds-badam",
     "badge": "Authentic",
@@ -1134,7 +1121,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 84,
     "origin": "Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Pure unpolished Mamra almonds ideal for morning soaked nutrition and kids.",
+    "description": "Regular Mamra badam is the unpolished option in the Awadh Mewa range. Serve the whole almonds as a snack or soak them before eating.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1192,7 +1179,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 93,
     "origin": "Iran / Kashmir",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Handpicked jumbo Mamra almonds sealed in a reusable airtight jar.",
+    "description": "Jumbo Mamra almonds in a reusable jar. Choose this listing for the jar format and compare pack weights before ordering.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1244,7 +1231,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-019",
     "handle": "almonds-sliced",
-    "title": "Almonds Sliced (Badam Flakes)",
+    "title": "Sliced Almonds (Badam Flakes)",
     "category": "Almonds (Badam)",
     "categoryHandle": "almonds-badam",
     "badge": null,
@@ -1252,7 +1239,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 67,
     "origin": "California",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Paper-thin blanched almond flakes ready for kheer, mithai garnish, and baking.",
+    "description": "Thin flakes of blanched almonds for scattering over kheer, pressing into mithai or folding into cake batter.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1303,7 +1290,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-020",
     "handle": "salted-pista-medium",
-    "title": "Salted Pista (Medium)",
+    "title": "Medium Roasted Salted Pista",
     "category": "Pista",
     "categoryHandle": "pista",
     "badge": "Best Seller",
@@ -1311,7 +1298,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 162,
     "origin": "Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Naturally opened roasted pistachios lightly salted inside crisp shells.",
+    "description": "Medium in-shell pistachios, roasted and lightly salted. The shells are naturally open for serving as a snack.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1361,7 +1348,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-021",
     "handle": "salted-pista-premium",
-    "title": "Salted Pista (Premium)",
+    "title": "Premium Extra-Large Salted Pista",
     "category": "Pista",
     "categoryHandle": "pista",
     "badge": "Jumbo",
@@ -1369,7 +1356,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 129,
     "origin": "Iranian Akbari",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Extra-large Iranian pistachios with vibrant green kernels and balanced saltiness.",
+    "description": "Extra-large salted pistachios with green kernels. Choose these for larger nuts or the medium roasted salted pista for a smaller size.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1419,7 +1406,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-022",
     "handle": "green-pista",
-    "title": "Green Pista (Unsalted Kernels)",
+    "title": "Unsalted Green Pista Kernels",
     "category": "Green Pista",
     "categoryHandle": "green-pista",
     "badge": "No Shell",
@@ -1427,7 +1414,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 108,
     "origin": "Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Vibrant emerald green shelled pistachio kernels ideal for barfi, kulfi, and desserts.",
+    "description": "Shelled, unsalted green pistachio kernels for barfi and kulfi. Use them whole, chop them or grind them for a dessert topping.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1476,7 +1463,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-023",
     "handle": "green-pista-big",
-    "title": "Green Pista (Big)",
+    "title": "Jumbo Green Pista Kernels",
     "category": "Green Pista",
     "categoryHandle": "green-pista",
     "badge": "Super Green",
@@ -1484,7 +1471,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 86,
     "origin": "Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Jumbo green pistachio kernels selected for rich colour and buttery crunch.",
+    "description": "Large shelled green pistachio kernels for serving whole or chopping into a coarse garnish for sweets.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1533,7 +1520,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-024",
     "handle": "pishori-pista",
-    "title": "Pishori Pista",
+    "title": "Pishori Pista (Pistachio Kernels)",
     "category": "Pista",
     "categoryHandle": "pista",
     "badge": "Royal Grade",
@@ -1541,7 +1528,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 115,
     "origin": "Peshawar / Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Aromatic sweet Pishori pistachio kernels prized by traditional confectioners.",
+    "description": "Pishori pistachio kernels have a sweet, aromatic flavour suitable for mithai and dessert garnishes.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1591,7 +1578,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-025",
     "handle": "pistachio-pista-slice",
-    "title": "Pista Slice (Pistachio Flakes)",
+    "title": "Sliced Pistachios (Pista Flakes)",
     "category": "Green Pista",
     "categoryHandle": "green-pista",
     "badge": null,
@@ -1599,7 +1586,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 54,
     "origin": "Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Uniformly sliced green pistachio slivers for festive mithai and ice cream toppings.",
+    "description": "Green pistachio kernels cut into even slivers for garnishing mithai, kulfi and ice cream.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1648,7 +1635,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-026",
     "handle": "raisins-indian",
-    "title": "Kishmish (Raisins Indian)",
+    "title": "Indian Kishmish (Golden-Green Raisins)",
     "category": "Raisins (Kismis)",
     "categoryHandle": "raisins-kismis",
     "badge": "Best Seller",
@@ -1656,7 +1643,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 210,
     "origin": "Sangli, Maharashtra",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Golden-green sun-dried Indian raisins packed with natural sweetness and iron.",
+    "description": "Golden-green Indian raisins for everyday cooking, baking or stirring into breakfast.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1707,7 +1694,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-027",
     "handle": "raisins-indian-premium",
-    "title": "Kishmish (Raisins) Premium",
+    "title": "Premium Golden Kishmish",
     "category": "Raisins (Kismis)",
     "categoryHandle": "raisins-kismis",
     "badge": "Jumbo Golden",
@@ -1715,7 +1702,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 114,
     "origin": "Sangli, Maharashtra",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Plump, juicy extra-long golden raisins with zero added sugar or sulphur.",
+    "description": "Plump, extra-long golden raisins for eating as a snack or adding whole to rice dishes and sweets.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1765,7 +1752,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-028",
     "handle": "raisins-afghan",
-    "title": "Afghan Kishmish",
+    "title": "Afghan Kishmish (Green Raisins)",
     "category": "Raisins (Kismis)",
     "categoryHandle": "raisins-kismis",
     "badge": "Imported",
@@ -1773,7 +1760,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 138,
     "origin": "Afghanistan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Soft, honey-sweet green Afghan raisins prized for snacking and rich biryanis.",
+    "description": "Soft green Afghan raisins with a honey-like sweetness for biryani, desserts or snacking.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1823,7 +1810,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-029",
     "handle": "black-grapes-seedless-jumbo",
-    "title": "Black Kishmish Seedless Jumbo",
+    "title": "Jumbo Black Seedless Kishmish",
     "category": "Black Grapes",
     "categoryHandle": "black-grapes",
     "badge": "Seedless",
@@ -1831,7 +1818,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 97,
     "origin": "Nashik / Afghanistan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Naturally sweet seedless jumbo black raisins rich in antioxidants and iron.",
+    "description": "Large black raisins without seeds. Stir them into baking or serve them whole in a snack mix.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1880,7 +1867,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-030",
     "handle": "black-grapes-with-seed",
-    "title": "Black Kishmish with Seed",
+    "title": "Seeded Black Kishmish",
     "category": "Black Grapes",
     "categoryHandle": "black-grapes",
     "badge": "Traditional",
@@ -1888,7 +1875,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 72,
     "origin": "Afghanistan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Traditional seeded black raisins known in Ayurveda for haemoglobin & digestion.",
+    "description": "Black raisins with their seeds intact. Choose this listing if you prefer the seeded variety.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1937,7 +1924,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-031",
     "handle": "munnaka-abjosh",
-    "title": "Munnaka (Abjosh)",
+    "title": "Munakka Abjosh",
     "category": "Black Grapes",
     "categoryHandle": "black-grapes",
     "badge": "Immunity",
@@ -1945,7 +1932,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 151,
     "origin": "Afghanistan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Large, meaty Afghan Munnaka soaked overnight for natural wellness and warmth.",
+    "description": "Large, fleshy dried grapes sold as munakka abjosh. Serve them as they are or soak them before using in recipes.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1994,7 +1981,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-032",
     "handle": "walnut-half-white",
-    "title": "Akhrot (Walnut Half Premium)",
+    "title": "Premium Light Walnut Halves",
     "category": "Walnuts (Akhrot)",
     "categoryHandle": "walnuts-akhrot",
     "badge": "Snow White",
@@ -2002,7 +1989,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 189,
     "origin": "Kashmir / Chile",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Extra-light snow-white whole walnut halves bursting with Omega-3 fatty acids.",
+    "description": "Extra-light shelled walnut halves. Their intact shape works well for topping cakes, mithai and salads.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2053,7 +2040,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-033",
     "handle": "walnut-half",
-    "title": "Akhrot (Walnut Half)",
+    "title": "Shelled Walnut Halves (Akhrot)",
     "category": "Walnuts (Akhrot)",
     "categoryHandle": "walnuts-akhrot",
     "badge": null,
@@ -2061,7 +2048,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 112,
     "origin": "Kashmir",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Freshly shelled crisp Kashmiri walnut halves with rich earthy taste.",
+    "description": "Whole shelled walnut halves with an earthy flavour. Chop them for baking or eat them whole.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2111,7 +2098,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-034",
     "handle": "walnut-broken",
-    "title": "Akhrot Tukda (Walnut Broken)",
+    "title": "Akhrot Tukda (Broken Walnuts)",
     "category": "Walnuts (Akhrot)",
     "categoryHandle": "walnuts-akhrot",
     "badge": "Value Pack",
@@ -2119,7 +2106,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 94,
     "origin": "Kashmir",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Clean broken walnut kernels perfect for brownies, smoothies, and daily brain food.",
+    "description": "Broken shelled walnut kernels for baking or blending. The pieces are ready to stir into brownies, smoothies and porridge.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2169,7 +2156,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-035",
     "handle": "walnuts-whole-1",
-    "title": "Walnut Whole (In-Shell Kagzi)",
+    "title": "Kagzi Akhrot (In-Shell Walnuts)",
     "category": "Walnuts (Akhrot)",
     "categoryHandle": "walnuts-akhrot",
     "badge": "Paper Shell",
@@ -2177,7 +2164,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 78,
     "origin": "Kashmir",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Thin-shelled Kashmiri Kagzi whole walnuts easy to crack by hand.",
+    "description": "Whole Kagzi walnuts in their thin paper shells. Crack them just before serving if you prefer to shell your own akhrot.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2227,7 +2214,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-036",
     "handle": "fig-regular",
-    "title": "Fig (Anjeer) Regular",
+    "title": "Regular Dried Figs (Anjeer)",
     "category": "Dry Figs (Anjeer)",
     "categoryHandle": "dry-figs-anjeer",
     "badge": null,
@@ -2235,7 +2222,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 121,
     "origin": "Afghanistan / Turkey",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Naturally dried chewy figs rich in calcium, potassium, and digestive fibre.",
+    "description": "Chewy whole dried figs for snacking, chopping into porridge or soaking before serving.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2284,7 +2271,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-037",
     "handle": "fig-premium",
-    "title": "Fig (Anjir) Premium",
+    "title": "Premium Dried Anjeer",
     "category": "Dry Figs (Anjeer)",
     "categoryHandle": "dry-figs-anjeer",
     "badge": "Popular",
@@ -2292,7 +2279,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 166,
     "origin": "Afghanistan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Large soft-centre golden-brown Afghani Anjeer packed without preservatives.",
+    "description": "Large golden-brown dried figs with soft centres. Serve them whole or slice them into desserts.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2341,7 +2328,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-038",
     "handle": "fig-anjir-premium-copy",
-    "title": "Jumbo Anjir (Fig)",
+    "title": "Jumbo Dried Anjeer (Figs)",
     "category": "Dry Figs (Anjeer)",
     "categoryHandle": "dry-figs-anjeer",
     "badge": "Jumbo Crown",
@@ -2349,7 +2336,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 89,
     "origin": "Turkey",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Soft, honeyed jumbo figs hand-selected for daily wellness and gifting.",
+    "description": "Jumbo figs with a soft texture and honeyed flavour. Slice the larger fruit for dessert or serve it whole.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2398,7 +2385,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-039",
     "handle": "turkish-apricot",
-    "title": "Turkish Apricot (Whole Dried)",
+    "title": "Dried Turkish Apricots (Pitted)",
     "category": "Apricot (Zardalu)",
     "categoryHandle": "apricot-zardalu",
     "badge": "Imported",
@@ -2406,7 +2393,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 104,
     "origin": "Turkey",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Plump, naturally sun-dried pitted Turkish apricots with velvety sweetness.",
+    "description": "Whole pitted Turkish apricots with a soft, plump texture. Eat them as a snack or slice them into baking.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2455,7 +2442,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-040",
     "handle": "apricots-premium",
-    "title": "Jardalu (Apricot) Premium",
+    "title": "Premium Dried Jardalu (Khubani)",
     "category": "Apricot (Zardalu)",
     "categoryHandle": "apricot-zardalu",
     "badge": "Tangy Sweet",
@@ -2463,7 +2450,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 83,
     "origin": "Ladakh / Hunza",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Traditional dry Zardalu apricots ideal for snacking and Parsi/festive recipes.",
+    "description": "Traditional dried apricots for Parsi dishes, festive recipes or snacking. Simmer the fruit when a recipe calls for softened jardalu.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2512,7 +2499,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-041",
     "handle": "black-dates",
-    "title": "Black Dates (Kimia)",
+    "title": "Kimia Dates (Black Khajur)",
     "category": "Black Dates",
     "categoryHandle": "black-dates",
     "badge": "Best Seller",
@@ -2520,7 +2507,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 198,
     "origin": "Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Melt-in-mouth soft dark Kimia dates naturally sweet and rich in instant energy.",
+    "description": "Soft, dark Kimia dates with a tender texture. Use them in desserts or serve them as soft whole fruit.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2570,7 +2557,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-042",
     "handle": "dates-seedless",
-    "title": "Dates Seedless (Lion / Oman)",
+    "title": "Soft Seedless Dates",
     "category": "Black Dates",
     "categoryHandle": "black-dates",
     "badge": "Seedless",
@@ -2578,7 +2565,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 134,
     "origin": "Oman",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Ready-to-eat pitted soft dates great for smoothies, energy balls, and kids.",
+    "description": "Soft pitted dates ready to blend into smoothies, mash for energy balls or chop for baking.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2627,7 +2614,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-043",
     "handle": "red-dates-seedless",
-    "title": "Red Dates Seedless",
+    "title": "Red Seedless Dates",
     "category": "Red Khajur (Dates)",
     "categoryHandle": "red-khajur-dates",
     "badge": "Seedless",
@@ -2635,7 +2622,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 69,
     "origin": "Saudi / UAE",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Chewy caramel-sweet red dates conveniently pitted for daily snacking.",
+    "description": "Chewy pitted red dates with a caramel-like flavour. Slice them into breakfast or serve as a snack.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2684,7 +2671,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-044",
     "handle": "ajwa-dates",
-    "title": "Ajwa Khajur (Dates)",
+    "title": "Ajwa Dates (Khajur)",
     "category": "Black Dates",
     "categoryHandle": "black-dates",
     "badge": "Authentic",
@@ -2692,7 +2679,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 145,
     "origin": "Medina",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Authentic soft dark Ajwa dates prized for their delicate prune-like richness.",
+    "description": "Dark, soft Ajwa dates with a prune-like flavour. Choose this listing when you want the Ajwa variety.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2741,7 +2728,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-045",
     "handle": "mabroom-dates",
-    "title": "Mabroom Khajur (Dates)",
+    "title": "Mabroom Dates (Khajur)",
     "category": "Black Dates",
     "categoryHandle": "black-dates",
     "badge": "Long Soft",
@@ -2749,7 +2736,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 87,
     "origin": "Saudi Arabia",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Slender, mildly sweet chewy Mabroom dates packed in hygienic boxes.",
+    "description": "Long, slender Mabroom dates with a chewy texture and mild sweetness for serving whole.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2798,7 +2785,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-046",
     "handle": "kharik",
-    "title": "Kharik (Dry Dates Yellow)",
+    "title": "Whole Yellow Kharik (Dry Dates)",
     "category": "Dry Dates (Kharik)",
     "categoryHandle": "dry-dates-kharik",
     "badge": null,
@@ -2806,7 +2793,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 109,
     "origin": "Rajasthan / Gujarat",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Traditional sun-dried yellow dates full of iron and natural warmth.",
+    "description": "Whole yellow dry dates with a firm texture. Use them in recipes that call for kharik or simmer them in milk.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2854,7 +2841,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-047",
     "handle": "kharik-pieces-seedless",
-    "title": "Kharik Pieces (Seedless)",
+    "title": "Seedless Kharik Pieces",
     "category": "Dry Dates (Kharik)",
     "categoryHandle": "dry-dates-kharik",
     "badge": "Ready to Blend",
@@ -2862,7 +2849,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 61,
     "origin": "India",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Pitted dry date pieces ready to simmer in warm milk or grind into powder.",
+    "description": "Pitted dry date pieces ready to simmer in milk or grind into powder.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2911,7 +2898,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-048",
     "handle": "saffron-kesar-kashmiri",
-    "title": "Saffron Kesar (Kashmiri Mongra)",
+    "title": "Kashmiri Mongra Kesar (Saffron Threads)",
     "category": "Saffron (Kesar)",
     "categoryHandle": "saffron-kesar",
     "badge": "Pure A++",
@@ -2919,7 +2906,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 176,
     "origin": "Pampore, Kashmir",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "100% pure Kashmiri Mongra saffron threads with deep crimson aroma and zero artificial dye.",
+    "description": "Saffron threads listed as Kashmiri Mongra, with Pampore recorded as the source in the catalogue. Steep a few threads in warm milk or water before adding to a dish.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2968,7 +2955,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-049",
     "handle": "cardamom-elaichi",
-    "title": "Cardamom (Green Elaichi 8mm)",
+    "title": "8 mm Green Cardamom (Elaichi)",
     "category": "Cardamom (Elaichi)",
     "categoryHandle": "cardamom-elaichi",
     "badge": "Bold 8mm",
@@ -2976,7 +2963,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 119,
     "origin": "Idukki, Kerala",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Aromatic bold 8mm green cardamom pods bursting with essential oils.",
+    "description": "Whole green cardamom pods listed in the 8 mm size. Gently crush the pods to flavour chai, rice or sweets.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3026,7 +3013,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-050",
     "handle": "charoli",
-    "title": "Charoli (Chironji)",
+    "title": "Charoli (Chironji Seeds)",
     "category": "Charoli",
     "categoryHandle": "charoli",
     "badge": "Traditional",
@@ -3034,7 +3021,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 74,
     "origin": "Madhya Pradesh",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Delicate nutty chironji seeds essential for shrikhand, kheer, and festive sweets.",
+    "description": "Small, nutty chironji seeds used to garnish shrikhand, kheer and festive sweets.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3084,7 +3071,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-051",
     "handle": "hazelnuts",
-    "title": "Hazelnuts (Roasted Whole)",
+    "title": "Whole Roasted Hazelnuts",
     "category": "Dry Fruits",
     "categoryHandle": "dry-fruits",
     "badge": "Gourmet",
@@ -3092,7 +3079,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 66,
     "origin": "Turkey",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Crisp whole Turkish hazelnuts perfect for praline, spreads, and keto snacking.",
+    "description": "Whole roasted hazelnuts for pralines, chocolate spreads or chopping over desserts.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3140,7 +3127,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-052",
     "handle": "pecan-nuts",
-    "title": "Pecan Nuts (Halves)",
+    "title": "Pecan Halves",
     "category": "Dry Fruits",
     "categoryHandle": "dry-fruits",
     "badge": "Gourmet",
@@ -3148,7 +3135,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 58,
     "origin": "USA",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Buttery sweet whole pecan halves rich in heart-healthy monounsaturated fats.",
+    "description": "Buttery pecan halves for topping pies, baking into cookies or scattering over oatmeal.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3196,7 +3183,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-053",
     "handle": "macadamia-nuts",
-    "title": "Macadamia Nuts",
+    "title": "Whole Macadamia Nuts",
     "category": "Dry Fruits",
     "categoryHandle": "dry-fruits",
     "badge": "Exotic",
@@ -3204,7 +3191,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 51,
     "origin": "Australia",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Creamy, velvety Australian macadamia kernels for luxury snacking.",
+    "description": "Creamy macadamia kernels for serving whole, chopping for cookies or folding into a nut mix.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3252,7 +3239,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-054",
     "handle": "chilgoza-pine-nuts",
-    "title": "Chilgoza (Pine Nuts)",
+    "title": "Roasted Chilgoza (Pine Nuts)",
     "category": "Dry Fruits",
     "categoryHandle": "dry-fruits",
     "badge": "Rare Harvest",
@@ -3260,7 +3247,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 92,
     "origin": "Kinnaur / Afghanistan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Rare Himalayan & Afghan roasted pine nuts with delicate resinous sweetness.",
+    "description": "Roasted pine nuts with a delicate, resinous flavour. Scatter the small kernels over rice, salads or desserts.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3309,7 +3296,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-055",
     "handle": "dry-fruits-mix-premium",
-    "title": "Dry Fruits Mix (Premium)",
+    "title": "Premium Dry Fruit Mix",
     "category": "DryFruit Mix",
     "categoryHandle": "dryfruit-mix",
     "badge": "Best Seller",
@@ -3317,7 +3304,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 154,
     "origin": "AwadhMewa Signature Blend",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Signature blend of California almonds, W240 cashews, green raisins, pistachio & black grapes.",
+    "description": "The catalogue lists almonds, cashews, green raisins, pistachios and black raisins for this blend. Ask for the current label if purchasing for a dietary requirement.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3366,7 +3353,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-056",
     "handle": "panchratna-mix-dryfruits",
-    "title": "Masala Mix Nuts (Panchratna)",
+    "title": "Panchratna Masala Mixed Nuts",
     "category": "DryFruit Mix",
     "categoryHandle": "dryfruit-mix",
     "badge": "5-Nut Mix",
@@ -3374,7 +3361,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 127,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Crunchy five-nut dry fruit medley lightly tossed in aromatic Indian spices.",
+    "description": "A five-nut mix seasoned with masala for a savoury snack. Ask for the current ingredient and allergen list before ordering.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3425,7 +3412,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-057",
     "handle": "premium-roasted-salted-mix-nuts",
-    "title": "Roasted Dryfruits Mix",
+    "title": "Roasted Salted Mixed Nuts",
     "category": "DryFruit Mix",
     "categoryHandle": "dryfruit-mix",
     "badge": "Roasted",
@@ -3433,7 +3420,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 111,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Dry-roasted lightly salted mix of almonds, cashews, pistachios, and walnuts.",
+    "description": "A dry-roasted, lightly salted mix. The catalogue lists almonds, cashews, pistachios and walnuts.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3483,7 +3470,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-058",
     "handle": "dried-cranberries",
-    "title": "Dried Cranberries (Whole)",
+    "title": "Whole Dried Cranberries",
     "category": "Dried Fruits",
     "categoryHandle": "dried-fruits",
     "badge": "Berry Boost",
@@ -3491,7 +3478,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 88,
     "origin": "USA",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Tangy-sweet ruby whole cranberries great for salads, trail mixes, and baking.",
+    "description": "Tangy dried cranberries for adding tartness to trail mix, sprinkling over salads or baking into biscuits.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3540,7 +3527,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "prod-059",
     "handle": "dried-blueberry",
-    "title": "Dried Blueberry",
+    "title": "Whole Dried Blueberries",
     "category": "Dried Fruits",
     "categoryHandle": "dried-fruits",
     "badge": "Antioxidant",
@@ -3548,7 +3535,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 73,
     "origin": "USA",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Juicy whole dried blueberries loaded with natural antioxidants.",
+    "description": "Whole dried blueberries for a sweeter fruit addition to porridge, muffins and trail mix.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3610,6 +3597,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
       { label: "Dry Figs (Anjeer)", handle: "dry-figs-anjeer" },
       { label: "Apricot (Zardalu)", handle: "apricot-zardalu" },
       { label: "Walnuts (Akhrot)", handle: "walnuts-akhrot" },
+      { label: "Dates (Khajur)", handle: "dates-khajur" },
       { label: "Black Dates", handle: "black-dates" },
       { label: "Red Khajur (Dates)", handle: "red-khajur-dates" },
       { label: "Dry Dates (Kharik)", handle: "dry-dates-kharik" },
@@ -3623,7 +3611,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
     promo: {
       kicker: "Hand-picked Selection",
       title: "Premium Dry Fruits",
-      text: "Fresh, wholesome and naturally nourishing — sourced from trusted farms.",
+      text: "Compare whole, split and roasted nuts, dried fruit and mixes.",
       image: "/images/banners/promo-dryfruits.jpg",
       href: "/collections/dry-fruits",
     },
@@ -3633,29 +3621,9 @@ export const NAV_CATEGORIES: NavCategory[] = [
   { label: "Pista", handle: "pista" },
   { label: "Raisins", handle: "raisins-kismis" },
   { label: "Walnuts", handle: "walnuts-akhrot" },
-  { label: "Anjeer & Dates", handle: "dry-figs-anjeer" },
+  { label: "Dried Figs (Anjeer)", handle: "dry-figs-anjeer" },
+  { label: "Dates (Khajur)", handle: "dates-khajur" },
   { label: "Saffron", handle: "saffron-kesar" },
-  { label: "DryFruit Mix", handle: "dryfruit-mix", badge: "Popular" },
+  { label: "Mixed Dry Fruits", handle: "dryfruit-mix" },
   { label: "Dried Berries", handle: "dried-fruits" },
-];
-
-export const TESTIMONIALS = [
-  {
-    name: "Ananya Tiwari",
-    city: "Ayodhya Dham, UP",
-    rating: 5,
-    quote: "Ordered Panchmeva, Kashmiri Kesar, and W180 Jumbo Kaju for Griha Pravesh pooja & prasad. Purest quality, vacuum-sealed freshness, and zero broken nuts!",
-  },
-  {
-    name: "Raghavendra Singh",
-    city: "Boring Road, Patna (Bihar)",
-    rating: 5,
-    quote: "AwadhMewa delivers authentic North Indian mandi quality right to Patna. Their Mamra Badam, Afghan Kishmish, and Kimia Dates are unmatched.",
-  },
-  {
-    name: "Priya & Saurabh Mishra",
-    city: "Gomti Nagar, Lucknow",
-    rating: 5,
-    quote: "Hygienic packing, uniform nut sizing, and honest UP rates. Our family orders all Diwali hampers, pooja dry fruits, and daily Roasted Pista from AwadhMewa.",
-  },
 ];

@@ -1,17 +1,19 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Check, Eye, Heart, Minus, Plus, Star } from "lucide-react";
+import { Check, Eye, Heart, Minus, Plus } from "lucide-react";
 import { Product } from "@/types/catalog";
 import { useStore } from "@/context/StoreContext";
 import { formatInr, getDiscountPercent, isCutoutImage } from "@/lib/format";
 
 interface ProductCardProps {
   product: Product;
+  eager?: boolean;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, eager = false }: ProductCardProps) {
   const { addToCart, openQuickView, toggleWishlist, isWishlisted } = useStore();
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [qty, setQty] = useState(1);
@@ -28,9 +30,7 @@ export function ProductCard({ product }: ProductCardProps) {
       ? activeVariant.compareAtPrice - activeVariant.price
       : 0;
   const wishlisted = isWishlisted(product.handle);
-  const hasAltImg = product.images.length > 1;
   const primaryIsCutout = isCutoutImage(product.images[0]);
-  const altIsCutout = hasAltImg ? isCutoutImage(product.images[1]) : false;
 
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,35 +49,18 @@ export function ProductCard({ product }: ProductCardProps) {
       >
         <Link
           href={`/products/${product.handle}`}
+          prefetch={false}
           className="block w-full h-full relative"
           aria-label={product.title}
         >
-          <img
+          <Image
             src={product.images[0]}
             alt={product.title}
-            loading="lazy"
-            className={`w-full h-full transition-all duration-700 ${
-              primaryIsCutout
-                ? "object-contain p-5"
-                : "object-cover object-[50%_45%]"
-            } ${
-              hasAltImg
-                ? "group-hover:opacity-0 group-hover:scale-105"
-                : "group-hover:scale-[1.04]"
-            }`}
+            fill
+            sizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, (max-width: 1480px) 25vw, 360px"
+            loading={eager ? "eager" : "lazy"}
+            className={primaryIsCutout ? "object-contain p-2 sm:p-4" : "object-cover object-[50%_45%]"}
           />
-          {hasAltImg && (
-            <img
-              src={product.images[1]}
-              alt={`${product.title} alternate view`}
-              loading="lazy"
-              className={`absolute inset-0 w-full h-full opacity-0 scale-100 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-700 ${
-                altIsCutout
-                  ? "object-contain p-5 bg-white"
-                  : "object-cover object-[50%_45%]"
-              }`}
-            />
-          )}
         </Link>
 
         {/* Top-Left Badges */}
@@ -85,11 +68,6 @@ export function ProductCard({ product }: ProductCardProps) {
           {discount > 0 && (
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#8D2626] text-white text-[10.5px] sm:text-[11.5px] font-bold tracking-[0.04em] leading-none shadow-[0_6px_14px_-6px_rgba(110,28,28,0.7)]">
               <b className="text-[#FECC09] font-extrabold">{discount}%</b> OFF
-            </span>
-          )}
-          {product.badge && (
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/95 border border-[#EFE7DA] text-[#6E1C1C] text-[10px] font-bold tracking-[0.04em] uppercase leading-none shadow-sm">
-              {product.badge}
             </span>
           )}
         </div>
@@ -125,23 +103,17 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Info Body */}
-      <div className="flex-1 flex flex-col p-3 sm:p-4 text-left">
+      <div className="flex-1 flex flex-col p-2.5 sm:p-4 text-left">
         <div className="flex items-center justify-between gap-2 mb-1">
           <span className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#857B70] truncate">
             {product.category}
-          </span>
-          <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#1C1C1C] shrink-0">
-            <Star className="w-3 h-3 fill-[#FECC09] text-[#FECC09]" />
-            {product.rating.toFixed(1)}
-            <span className="text-[#857B70] font-normal">
-              ({product.reviewCount})
-            </span>
           </span>
         </div>
 
         <Link
           href={`/products/${product.handle}`}
-          className="text-[13.5px] sm:text-[15px] font-semibold leading-[1.35] text-[#1C1C1C] hover:text-[#8D2626] line-clamp-2 min-h-[2.7em] mb-2 transition-colors"
+          prefetch={false}
+          className="text-[13.5px] sm:text-[15px] font-semibold leading-[1.35] text-[#1C1C1C] hover:text-[#8D2626] min-h-[2.7em] mb-2 transition-colors"
         >
           {product.title}
         </Link>
@@ -170,13 +142,14 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="text-[10px] font-bold tracking-[0.14em] uppercase text-[#857B70] mb-1.5">
             Select Weight
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1 sm:gap-1.5">
             {product.variants.map((variant, idx) => {
               const selected = idx === selectedIdx;
               return (
                 <button
                   key={variant.id}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => setSelectedIdx(idx)}
                   className={`h-[28px] sm:h-[30px] px-2.5 sm:px-3 rounded-full text-[11.5px] sm:text-[12.5px] font-semibold border transition-all active:scale-95 ${
                     selected
@@ -220,6 +193,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
           <button
             type="submit"
+            disabled={!activeVariant.inStock}
             className={`flex-1 w-full h-[38px] sm:h-[40px] px-3 rounded-full text-white text-[11.5px] sm:text-[12px] font-bold tracking-[0.06em] uppercase flex items-center justify-center gap-1.5 transition-all active:scale-[0.97] whitespace-nowrap ${
               justAdded
                 ? "bg-[#2f7d4f] shadow-[0_10px_20px_-12px_rgba(47,125,79,0.9)]"
@@ -232,7 +206,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 <span>Added</span>
               </>
             ) : (
-              <span>Add to cart</span>
+              <span>{activeVariant.inStock ? "Add to cart" : "Out of stock"}</span>
             )}
           </button>
         </form>

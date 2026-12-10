@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { STORE_INFO } from "@/data/catalog";
 
 interface OrderLine {
   productId: string;
@@ -25,7 +26,8 @@ export async function POST(request: NextRequest) {
       (sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 1),
       0
     );
-    const shipping = subtotal >= 1500 ? 0 : 80;
+    const { freeThreshold, fee } = STORE_INFO.demoShipping;
+    const shipping = subtotal >= freeThreshold ? 0 : fee;
 
     return NextResponse.json({
       orderId: `AM-${Date.now().toString().slice(-6)}`,
