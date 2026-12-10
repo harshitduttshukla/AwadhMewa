@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -13,6 +12,7 @@ import {
   Search,
   ShoppingBag,
   Truck,
+  User,
   X,
   ArrowRight,
 } from "lucide-react";
@@ -20,10 +20,18 @@ import { NAV_CATEGORIES, PRODUCTS, STORE_INFO } from "@/data/catalog";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useStore } from "@/context/StoreContext";
 import { formatInr, isCutoutImage } from "@/lib/format";
-import { categoryUrl } from "@/lib/collections";
-import { filterProducts } from "@/lib/catalog-service";
 
-export function Header({ activeCollection }: { activeCollection?: string }) {
+interface HeaderProps {
+  activeCollection?: string;
+  onSelectCollection?: (handle: string) => void;
+  onSearchSubmit?: (query: string) => void;
+}
+
+export function Header({
+  activeCollection = "dry-fruits",
+  onSelectCollection,
+  onSearchSubmit,
+}: HeaderProps) {
   const router = useRouter();
   const { cartCount, cartSubtotal, wishlist, openCart, openWishlist } = useStore();
 
@@ -53,26 +61,38 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
     return () => document.removeEventListener("mousedown", onClickOutside);
   }, []);
 
-  const searchMatches = useMemo(
-    () => searchQuery.trim() ? filterProducts(PRODUCTS, { search: searchQuery }).slice(0, 6) : [],
-    [searchQuery],
-  );
+  const searchMatches = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    return PRODUCTS.filter((p) => {
+      const hay = `${p.title} ${p.category} ${p.tags.join(" ")}`.toLowerCase();
+      return hay.includes(q);
+    }).slice(0, 6);
+  }, [searchQuery]);
 
-  const closeNavigation = () => {
+  const navigateCategory = (handle: string) => {
     setMegaOpen(false);
     setMobileDrawerOpen(false);
+    if (onSelectCollection) {
+      onSelectCollection(handle);
+      const grid = document.getElementById("catalog-grid");
+      if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      router.push(handle === "dry-fruits" ? "/collections/dry-fruits" : `/collections/${handle}`);
+    }
   };
 
-  const submitSearch = () => {
+  const handleSearchForm = (e: React.FormEvent) => {
+    e.preventDefault();
     setPredictOpen(false);
     setMobileSearchOpen(false);
-    const query = searchQuery.trim();
-    router.push(query ? `/collections/dry-fruits?q=${encodeURIComponent(query)}` : "/collections/dry-fruits");
-  };
-
-  const handleSearchForm = (event: React.FormEvent) => {
-    event.preventDefault();
-    submitSearch();
+    if (onSearchSubmit) {
+      onSearchSubmit(searchQuery);
+      const grid = document.getElementById("catalog-grid");
+      if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      router.push(`/collections/dry-fruits?q=${encodeURIComponent(searchQuery)}`);
+    }
   };
 
   return (
@@ -82,19 +102,66 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
           scrolled ? "shadow-[0_8px_24px_-14px_rgba(0,0,0,0.35)]" : ""
         }`}
       >
-        <div className="flex items-center justify-center bg-[#6E1C1C] text-white h-8 px-3 text-xs">
-          <Link href="/ordering" className="hover:underline">Ask about delivery to your PIN code</Link>
+        {/* Top Announcement Bar */}
+        <div className="am-ann-sheen relative overflow-hidden bg-[#6E1C1C] text-white/95 h-[32px] sm:h-[34px] text-[12px] sm:text-[12.5px]">
+          <div className="max-w-[1480px] mx-auto px-3 sm:px-6 h-full grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-4">
+            <div className="hidden lg:flex items-center gap-4">
+              <a
+                href={`tel:${STORE_INFO.phone}`}
+                className="inline-flex items-center gap-1.5 text-white/90 hover:text-[#FECC09] transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                {STORE_INFO.phone}
+              </a>
+              <a
+                href={STORE_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-white/90 hover:text-[#FECC09] transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                WhatsApp
+              </a>
+            </div>
+
+            <div className="flex items-center justify-center gap-2 sm:gap-2.5 min-w-0 font-medium">
+              <span className="am-truck-drive text-[#FECC09] shrink-0">
+                <Truck className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+              </span>
+              <p className="truncate tracking-[0.02em] text-[11px] sm:text-[12.5px]">
+                Free Delivery over{" "}
+                <strong className="inline-block bg-[#FECC09] text-[#1C1C1C] font-bold px-2 py-0.5 rounded-full mx-0.5 leading-tight">
+                  INR 1500.00
+                </strong>{" "}
+                across{" "}
+                <strong className="inline-block bg-[#FECC09] text-[#1C1C1C] font-bold px-2 py-0.5 rounded-full mx-0.5 leading-tight">
+                  Ayodhya, UP &amp; Bihar
+                </strong>
+              </p>
+            </div>
+
+            <div className="hidden lg:flex items-center justify-end gap-3.5 text-white/85">
+              <a
+                href={STORE_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#FECC09] transition-colors text-xs font-semibold"
+              >
+                Pooja &amp; Bulk Orders
+              </a>
+            </div>
+          </div>
         </div>
 
         {/* Main Brand Bar */}
         <div className="bg-[#8D2626] text-white relative">
-          <div className="max-w-[1480px] mx-auto px-3.5 sm:px-6 h-[62px] lg:h-[72px] grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 lg:gap-10">
+          <div className="max-w-[1480px] mx-auto px-3.5 sm:px-6 h-[62px] lg:h-[72px] grid grid-cols-[1fr_auto_1fr] lg:grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 lg:gap-10">
             {/* Mobile Hamburger */}
             <button
               type="button"
               aria-label="Open menu"
               onClick={() => setMobileDrawerOpen(true)}
-              className="lg:hidden justify-self-start w-9 h-10 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
+              className="lg:hidden justify-self-start w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
             >
               <Menu className="w-6 h-6" />
             </button>
@@ -105,7 +172,7 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
               className="flex items-center justify-self-center lg:justify-self-start group"
               aria-label="AwadhMewa Home"
             >
-              <BrandLogo className="transition-transform duration-200 group-hover:scale-[1.02] max-[374px]:[&>span:first-child]:hidden" />
+              <BrandLogo className="transition-transform duration-200 group-hover:scale-[1.02]" />
             </Link>
 
             {/* Desktop Search + Predictive Dropdown */}
@@ -124,6 +191,7 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
                     setPredictOpen(true);
+                    if (onSearchSubmit) onSearchSubmit(e.target.value);
                   }}
                   placeholder="Search almonds, cashews, pista, anjeer, dates..."
                   aria-label="Search products"
@@ -135,6 +203,7 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
                     aria-label="Clear search"
                     onClick={() => {
                       setSearchQuery("");
+                      if (onSearchSubmit) onSearchSubmit("");
                     }}
                     className="p-1.5 text-[#857B70] hover:text-[#8D2626]"
                   >
@@ -164,11 +233,9 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
                           onClick={() => setPredictOpen(false)}
                           className="flex items-center gap-3.5 px-4 py-2.5 hover:bg-[#FAF6EE] transition-colors"
                         >
-                          <Image
+                          <img
                             src={item.images[0]}
-                            alt=""
-                            width={44}
-                            height={48}
+                            alt={item.title}
                             className={`w-11 h-12 rounded-lg shrink-0 border border-[#EFE7DA] ${
                               isCutoutImage(item.images[0])
                                 ? "object-contain p-1 bg-white"
@@ -196,7 +263,10 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
                   )}
                   <button
                     type="button"
-                    onClick={submitSearch}
+                    onClick={() => {
+                      setPredictOpen(false);
+                      if (onSearchSubmit) onSearchSubmit(searchQuery);
+                    }}
                     className="w-full text-left px-4 py-3 border-t border-[#EFE7DA] text-[13px] font-semibold text-[#8D2626] hover:bg-[#FAF6EE] flex items-center justify-between"
                   >
                     <span>Show all results for &ldquo;{searchQuery}&rdquo;</span>
@@ -239,16 +309,23 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
                 </span>
               </button>
 
-              <Link
-                href="/ordering"
-                aria-label="Ordering and delivery"
+              {/* Account (Hidden on very small screens like original) */}
+              <button
+                type="button"
+                onClick={() => {
+                  const footer = document.getElementById("footer");
+                  if (footer) footer.scrollIntoView({ behavior: "smooth" });
+                }}
                 className="hidden sm:flex items-center gap-2.5 text-white group"
               >
                 <span className="w-9 h-9 lg:w-10 lg:h-10 rounded-full flex items-center justify-center lg:bg-white/10 group-hover:bg-white/20 transition-colors">
-                  <Truck className="w-5 h-5" />
+                  <User className="w-5 h-5" />
                 </span>
-                <span className="hidden xl:block text-[13px] font-medium">Ordering &amp; Delivery</span>
-              </Link>
+                <span className="hidden xl:flex flex-col text-left leading-tight">
+                  <small className="text-[11px] opacity-75">Awadh Stores</small>
+                  <strong className="text-[13px] font-medium">Ayodhya &amp; Lucknow</strong>
+                </span>
+              </button>
 
               {/* Cart */}
               <button
@@ -285,14 +362,13 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
                   value={searchQuery}
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
+                    if (onSearchSubmit) onSearchSubmit(e.target.value);
                   }}
                   placeholder="Search almonds, cashews, pista..."
-                  aria-label="Search products"
                   className="flex-1 min-w-0 bg-transparent border-0 outline-none text-sm text-[#1C1C1C]"
                 />
                 <button
                   type="submit"
-                  aria-label="Search"
                   className="w-8 h-8 rounded-full bg-[#FECC09] text-[#8D2626] flex items-center justify-center shrink-0"
                 >
                   <Search className="w-4 h-4" />
@@ -319,9 +395,9 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
                     className="flex"
                     onMouseEnter={() => setMegaOpen(hasMega)}
                   >
-                    <Link
-                      href={categoryUrl(nav.handle)}
-                      onClick={closeNavigation}
+                    <button
+                      type="button"
+                      onClick={() => navigateCategory(nav.handle)}
                       className={`relative flex items-center gap-1.5 h-[46px] text-[12px] xl:text-[12.5px] font-medium tracking-[0.04em] uppercase whitespace-nowrap transition-colors ${
                         isActive || (hasMega && megaOpen)
                           ? "text-[#8D2626]"
@@ -348,7 +424,7 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
                             : "scale-x-0"
                         }`}
                       />
-                    </Link>
+                    </button>
                   </li>
                 );
               })}
@@ -370,44 +446,42 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
                         Dry Fruits &amp; Premium Nuts
                       </h3>
                     </div>
-                    <Link
-                      href={categoryUrl("dry-fruits")}
-                      onClick={closeNavigation}
+                    <button
+                      type="button"
+                      onClick={() => navigateCategory("dry-fruits")}
                       className="inline-flex items-center gap-2 text-[13px] font-medium text-[#8D2626] border border-[#8D2626]/25 rounded-full px-4 py-2 hover:bg-[#8D2626] hover:text-white transition-colors"
                     >
-                      <span>View all {PRODUCTS.length} products</span>
+                      <span>View All 59 Products</span>
                       <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                    </button>
                   </div>
 
                   <ul className="columns-3 gap-9">
                     {NAV_CATEGORIES[0].megaLinks.map((sub) => (
                       <li key={sub.handle} className="break-inside-avoid">
-                        <Link
-                          href={categoryUrl(sub.handle)}
-                          onClick={closeNavigation}
+                        <button
+                          type="button"
+                          onClick={() => navigateCategory(sub.handle)}
                           className="group flex items-center gap-2.5 py-1.5 text-[14px] text-[#2b2b2b] hover:text-[#8D2626] hover:translate-x-1 transition-all text-left"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-[#FECC09] opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all shrink-0" />
                           <span>{sub.label}</span>
-                        </Link>
+                        </button>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 {NAV_CATEGORIES[0].promo && (
-                  <Link
-                    href={categoryUrl("dry-fruits")}
-                    onClick={closeNavigation}
+                  <button
+                    type="button"
+                    onClick={() => navigateCategory("dry-fruits")}
                     className="group flex flex-col rounded-[14px] overflow-hidden border border-[#EFE7DA] text-left text-white bg-[#6E1C1C]"
                   >
                     <div className="relative w-full aspect-[4/3] bg-white p-3 flex items-center justify-center overflow-hidden">
-                      <Image
+                      <img
                         src={NAV_CATEGORIES[0].promo.image}
-                        alt=""
-                        width={300}
-                        height={300}
+                        alt={NAV_CATEGORIES[0].promo.title}
                         className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
@@ -427,7 +501,7 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
                         Shop now <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
-                  </Link>
+                  </button>
                 )}
               </div>
             </div>
@@ -472,24 +546,24 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
                 {mobileSubOpen && NAV_CATEGORIES[0].megaLinks && (
                   <div className="bg-[#FBF8F2] px-5 pb-4 pt-1 grid grid-cols-2 gap-x-3 gap-y-1">
                     {NAV_CATEGORIES[0].megaLinks.map((sub) => (
-                      <Link
+                      <button
                         key={sub.handle}
-                          href={categoryUrl(sub.handle)}
-                          onClick={closeNavigation}
+                        type="button"
+                        onClick={() => navigateCategory(sub.handle)}
                         className="text-left py-1.5 text-[13.5px] text-[#333] hover:text-[#8D2626]"
                       >
                         {sub.label}
-                      </Link>
+                      </button>
                     ))}
                   </div>
                 )}
               </div>
 
               {NAV_CATEGORIES.slice(1).map((nav) => (
-                <Link
+                <button
                   key={nav.handle}
-                          href={categoryUrl(nav.handle)}
-                          onClick={closeNavigation}
+                  type="button"
+                  onClick={() => navigateCategory(nav.handle)}
                   className="w-full flex items-center justify-between px-5 py-3.5 text-[13px] font-medium tracking-[0.06em] uppercase text-[#1C1C1C] hover:text-[#8D2626]"
                 >
                   <span>{nav.label}</span>
@@ -498,7 +572,7 @@ export function Header({ activeCollection }: { activeCollection?: string }) {
                       {nav.badge}
                     </span>
                   )}
-                </Link>
+                </button>
               ))}
             </div>
 

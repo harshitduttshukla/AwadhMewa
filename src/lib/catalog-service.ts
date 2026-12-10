@@ -1,6 +1,5 @@
 import { COLLECTIONS, PRODUCTS } from "@/data/catalog";
 import { Collection, Product } from "@/types/catalog";
-import { getCollectionProducts } from "@/lib/collections";
 
 export interface ProductQueryParams {
   collection?: string;
@@ -12,15 +11,11 @@ export interface ProductQueryParams {
 }
 
 export function getAllCollections(): Collection[] {
-  return COLLECTIONS.map((collection) => ({
-    ...collection,
-    productCount: getCollectionProducts(collection.handle).length,
-  }));
+  return COLLECTIONS;
 }
 
 export function getCollectionByHandle(handle: string): Collection | undefined {
-  const collection = COLLECTIONS.find((entry) => entry.handle === handle);
-  return collection && { ...collection, productCount: getCollectionProducts(handle).length };
+  return COLLECTIONS.find((c) => c.handle === handle);
 }
 
 export function getProductByHandle(handle: string): Product | undefined {
@@ -30,49 +25,44 @@ export function getProductByHandle(handle: string): Product | undefined {
 export function queryProducts(params: ProductQueryParams = {}): Product[] {
   const { collection, search, minPrice, maxPrice, sort = "featured", tag } = params;
 
-  const products = collection ? getCollectionProducts(collection) : PRODUCTS;
-  return filterProducts(products, { search, minPrice, maxPrice, sort, tag });
-}
+  let list = PRODUCTS.filter((product) => {
+    if (collection && collection !== "dry-fruits" && product.categoryHandle !== collection) {
+      return false;
+    }
 
-export function filterProducts(
-  products: Product[],
-  { search, minPrice, maxPrice, sort = "featured", tag }: Omit<ProductQueryParams, "collection">,
-): Product[] {
-  const query = normalizeSearch(search ?? "");
-  const list = products.filter((product) => {
-    if (tag && !product.tags.includes(tag.toLowerCase())) return false;
+    if (tag && !product.tags.includes(tag.toLowerCase())) {
+      return false;
+    }
 
-    if (query) {
-      const text = [
-        product.title,
-        product.handle,
-        product.category,
-        product.description,
-        ...product.tags,
-        ...product.variants.map((variant) => variant.label),
-      ].join(" ");
-      if (!normalizeSearch(text).includes(query)) return false;
+    if (search && search.trim().length > 0) {
+      const q = search.trim().toLowerCase();
+      const hay = `${product.title} ${product.category} ${product.tags.join(" ")} ${product.description}`.toLowerCase();
+      if (!hay.includes(q)) return false;
     }
 
     const basePrice = product.variants[0]?.price ?? 0;
     if (typeof minPrice === "number" && basePrice < minPrice) return false;
     if (typeof maxPrice === "number" && basePrice > maxPrice) return false;
+
     return true;
   });
 
   switch (sort) {
     case "price-asc":
-      return list.sort(
+      list = [...list].sort(
         (a, b) => (a.variants[0]?.price ?? 0) - (b.variants[0]?.price ?? 0)
       );
+      break;
     case "price-desc":
-      return list.sort(
+      list = [...list].sort(
         (a, b) => (b.variants[0]?.price ?? 0) - (a.variants[0]?.price ?? 0)
       );
+      break;
     case "rating":
-      return list.sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
+      list = [...list].sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
+      break;
     case "discount":
-      return list.sort((a, b) => {
+      list = [...list].sort((a, b) => {
         const da = a.variants[0]?.compareAtPrice
           ? (a.variants[0].compareAtPrice - a.variants[0].price) / a.variants[0].compareAtPrice
           : 0;
@@ -81,17 +71,11 @@ export function filterProducts(
           : 0;
         return db - da;
       });
+      break;
     case "featured":
-      return list;
+    default:
+      break;
   }
-}
 
-function normalizeSearch(text: string) {
-  return text.trim().toLowerCase()
-    .replace(/\b(anjir|anjeer)\b/g, "anjeer")
-    .replace(/\b(kismis|kishmish)\b/g, "kishmish")
-    .replace(/\b(khajoor|khajur)\b/g, "khajur")
-    .replace(/\b(munakka|munnaka)\b/g, "munakka")
-    .replace(/\b(\d+)\s*(gms?|kg)\b/g, "$1$2")
-    .replace(/(\d+)gms?\b/g, "$1g");
+  return list;
 }

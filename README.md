@@ -1,8 +1,12 @@
 # AwadhMewa.
 
-A dry fruit and nut catalogue built with Next.js 15, TypeScript and Tailwind CSS. The storefront has 59 products with weight variants, cart, wishlist, quick view and WhatsApp ordering.
+**Sacred Purity of Ayodhya & Awadh — Dry Fruits & Panchmeva Marketplace**
 
-See the [SEO handoff](SEO-HANDOFF.md) for the keyword map, fulfilment items to confirm, local checks and Search Console setup.
+Built with **Next.js 15**, **TypeScript**, and **Tailwind CSS**, with all product, collection, banner, and brand images bundled locally under `public/images/` for instant WhatsApp-ready showcase and Vercel deployment.
+
+- **Brand:** AwadhMewa
+- **Phone / WhatsApp:** +91-6388293612
+- **Catalog:** 59 dry fruit SKUs across 18 collections with weight variants (`250 gms`, `500 gms`, `1 kg`), cart drawer, wishlist drawer, quick view, and WhatsApp checkout.
 
 ## Local Development
 

@@ -48,7 +48,7 @@ export function BrandLogo({ compact = false, className = "" }: BrandLogoProps) {
         </span>
         {!compact && (
           <span className="text-[9px] sm:text-[9.5px] font-semibold tracking-[0.18em] uppercase text-white/85 mt-1">
-            Dry Fruits &amp; Nuts
+            Ayodhya • Shuddh Dry Fruits
           </span>
         )}
       </span>
