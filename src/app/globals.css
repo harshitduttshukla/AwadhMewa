@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --sf-primary: #8d2626;
+  --sf-primary-dark: #6e1c1c;
+  --sf-accent: #fecc09;
+  --sf-ink: #1c1c1c;
+  --sf-muted: #857b70;
+  --sf-line: #efe7da;
+  --sf-cream: #fbf6ee;
+  --sf-cream-soft: #fbf7f0;
+  --sf-footer-bg: #260d46;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--sf-ink);
+  font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes sfSheen {
+  0% {
+    transform: translateX(-160px) skewX(-20deg);
+  }
+  55%,
+  100% {
+    transform: translateX(120vw) skewX(-20deg);
+  }
+}
+
+@keyframes sfDrive {
+  0%,
+  100% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+.sf-ann-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 140px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0)
+  );
+  animation: sfSheen 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sf-truck-drive {
+  animation: sfDrive 2.6s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
