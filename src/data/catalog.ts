@@ -39,7 +39,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "dry-fruits",
     "title": "All Dry Fruits",
     "subtitle": "Complete Range",
-    "description": "Hand-picked almonds, cashews, pistachios, walnuts, raisins, figs & dates.",
+    "description": "California & Mamra almonds, Goan cashews, Iranian pista, Kashmiri walnuts, figs, dates, saffron and pooja essentials in 250g, 500g & 1kg packs.",
     "image": "/images/collections/dry-fruits.jpg",
     "productCount": 59
   },
@@ -47,7 +47,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "cashew-nuts-kaju",
     "title": "Cashew Nuts (Kaju)",
     "subtitle": "W180 to Roasted",
-    "description": "Whole, split, tukda & flavour-roasted Konkan and Goan cashews.",
+    "description": "Goan & Konkan whole W180, W240 and W320 cashews, split kaju fadcha, broken tukda and flavoured roasted kaju in 250g, 500g & 1kg packs.",
     "image": "/images/collections/cashew-nuts-kaju.png",
     "productCount": 11
   },
@@ -55,7 +55,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "almonds-badam",
     "title": "Almonds (Badam)",
     "subtitle": "California & Mamra",
-    "description": "Daily soaking California almonds & high-oil Kashmiri/Iranian Mamra.",
+    "description": "California Nonpareil, Mamra badam from Iran and Kashmir, rock-salted roasted almonds and blanched flakes in 250g, 500g & 1kg packs.",
     "image": "/images/collections/almonds-badam.png",
     "productCount": 8
   },
@@ -63,7 +63,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "pista",
     "title": "Pista (Salted & Pishori)",
     "subtitle": "Iranian Harvest",
-    "description": "Naturally opened roasted salted pistachios & aromatic Pishori kernels.",
+    "description": "Naturally opened Iranian salted pistachios and fragrant Pishori pistachio kernels in airtight 250g, 500g & 1kg pouches.",
     "image": "/images/collections/pista.png",
     "productCount": 3
   },
@@ -71,7 +71,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "green-pista",
     "title": "Green Pista",
     "subtitle": "Unshelled Kernels",
-    "description": "Emerald green shelled pistachio kernels & dessert slivers.",
+    "description": "Shelled emerald green pistachio kernels and uniform dessert pista flakes from Iran, ideal for barfi, kulfi, kheer and mithai garnish.",
     "image": "/images/collections/green-pista.jpg",
     "productCount": 3
   },
@@ -79,7 +79,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "raisins-kismis",
     "title": "Raisins (Kismis)",
     "subtitle": "Indian & Afghan",
-    "description": "Sun-dried golden Sangli kishmish and honey-sweet Afghan raisins.",
+    "description": "Golden Sangli Indian kishmish and honey-sweet Afghan green raisins naturally sun-dried for snacking, kheer, biryani and prasad.",
     "image": "/images/collections/raisins-kismis.png",
     "productCount": 3
   },
@@ -87,7 +87,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "black-grapes",
     "title": "Black Grapes & Munnaka",
     "subtitle": "Seedless & Abjosh",
-    "description": "Iron-rich jumbo black raisins and traditional Afghan Munnaka.",
+    "description": "Jumbo seedless black raisins and traditional Afghan seeded black kishmish & Munnaka Abjosh in 250g, 500g & 1kg packs.",
     "image": "/images/collections/black-grapes.png",
     "productCount": 3
   },
@@ -95,7 +95,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "walnuts-akhrot",
     "title": "Walnuts (Akhrot)",
     "subtitle": "Kashmiri & Chilean",
-    "description": "Snow-white whole halves, broken kernels & paper-shell Kagzi walnuts.",
+    "description": "Snow-white Kashmiri walnut halves, crisp broken walnut kernels and thin-shelled Kagzi whole walnuts in 250g, 500g & 1kg packs.",
     "image": "/images/collections/walnuts-akhrot.png",
     "productCount": 4
   },
@@ -103,7 +103,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "dry-figs-anjeer",
     "title": "Dry Figs (Anjeer)",
     "subtitle": "Afghani & Turkish",
-    "description": "Fibre-rich sun-dried Anjeer in regular, premium & jumbo crowns.",
+    "description": "Soft, honeyed sun-dried Afghan and Turkish anjeer in regular, premium and jumbo grades sealed fresh in 250g, 500g & 1kg packs.",
     "image": "/images/collections/dry-figs-anjeer.png",
     "productCount": 3
   },
@@ -111,7 +111,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "apricot-zardalu",
     "title": "Apricot (Zardalu)",
     "subtitle": "Turkish & Ladakh",
-    "description": "Soft pitted Turkish apricots and tangy traditional Jardalu.",
+    "description": "Sun-dried pitted whole Turkish apricots and traditional Ladakh/Hunza jardalu for everyday snacking and festive recipes.",
     "image": "/images/collections/apricot-zardalu.jpg",
     "productCount": 2
   },
@@ -119,7 +119,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "black-dates",
     "title": "Black Dates (Khajur)",
     "subtitle": "Kimia, Ajwa & Mabroom",
-    "description": "Soft melt-in-mouth Kimia, Medina Ajwa, Mabroom & seedless dates.",
+    "description": "Soft Iranian Kimia dates, Medina Ajwa, Saudi Mabroom and seedless Oman dates packed fresh in 250g, 500g & 1kg packs.",
     "image": "/images/collections/black-dates.png",
     "productCount": 4
   },
@@ -127,7 +127,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "red-khajur-dates",
     "title": "Red Khajur (Dates)",
     "subtitle": "Naturally Sweet",
-    "description": "Chewy caramel-rich pitted red dates.",
+    "description": "Caramel-sweet pitted red khajur dates from Saudi and UAE origins, packed hygienically in 250g, 500g & 1kg sizes.",
     "image": "/images/collections/red-khajur-dates.png",
     "productCount": 1
   },
@@ -135,7 +135,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "dry-dates-kharik",
     "title": "Dry Dates (Kharik)",
     "subtitle": "Whole & Seedless",
-    "description": "Traditional sun-dried yellow Kharik for winter milk & vitality.",
+    "description": "Traditional sun-dried yellow kharik (chhuhara) whole and seedless pieces for warm spiced milk, winter recipes and pooja.",
     "image": "/images/collections/dry-dates-kharik.png",
     "productCount": 2
   },
@@ -143,7 +143,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "saffron-kesar",
     "title": "Saffron (Kesar)",
     "subtitle": "Kashmiri Mongra",
-    "description": "Pure A++ Pampore Kashmiri saffron threads.",
+    "description": "Pure A++ Kashmiri Mongra crimson saffron threads from Pampore in 1g, 2g & 5g packs for prasad, kheer, biryanis and sweets.",
     "image": "/images/collections/saffron-kesar.png",
     "productCount": 1
   },
@@ -151,7 +151,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "cardamom-elaichi",
     "title": "Cardamom (Elaichi)",
     "subtitle": "Bold 8mm Green",
-    "description": "Fragrant Idukki green cardamom pods.",
+    "description": "Bold 8mm aromatic Idukki green cardamom pods from Kerala sealed in aroma-lock pouches for chai, sweets and spice blends.",
     "image": "/images/collections/cardamom-elaichi.png",
     "productCount": 1
   },
@@ -159,7 +159,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "charoli",
     "title": "Charoli (Chironji)",
     "subtitle": "Mithai Essential",
-    "description": "Crunchy nutty seeds for shrikhand, kheer & dry fruit mixes.",
+    "description": "Delicate nutty Madhya Pradesh charoli (chironji) seeds sorted clean for kheer, shrikhand, Panchmeva and festive mithai.",
     "image": "/images/collections/charoli.png",
     "productCount": 1
   },
@@ -167,7 +167,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "dryfruit-mix",
     "title": "DryFruit Mix",
     "subtitle": "Signature Blends",
-    "description": "Panchratna masala mix, roasted salted mix & daily vitality trail blends.",
+    "description": "Handcrafted Awadh Mewa dry fruit assortments, masala Panchratna mix nuts and roasted salted blends in 250g, 500g & 1kg packs.",
     "image": "/images/collections/dryfruit-mix.png",
     "productCount": 3
   },
@@ -175,7 +175,7 @@ export const COLLECTIONS: Collection[] = [
     "handle": "dried-fruits",
     "title": "Dried Berries & Fruits",
     "subtitle": "Cranberry & Blueberry",
-    "description": "Antioxidant-rich dried cranberries and whole blueberries.",
+    "description": "Tangy-sweet whole dried cranberries and juicy USA dried blueberries for trail mixes, breakfast bowls and bakery recipes.",
     "image": "/images/collections/dried-fruits.jpg",
     "productCount": 2
   }
@@ -193,14 +193,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 142,
     "origin": "Goa & Konkan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Crisp, naturally sweet whole W320-grade cashews hygienically packed for everyday snacking, sweets, and rich Indian gravies.",
+    "description": "Whole W320-grade white cashew kernels sourced from Goa & Konkan with a crisp snap and mild, naturally sweet flavour. Available in 250g, 500g & 1kg resealable pouches for everyday snacking, kaju katli and curries; shelf life 6 months in a cool, dry place. Allergen: Contains tree nuts (cashew).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/cashew-whole-small.png"
+      "/images/products/cashew-whole-small.webp"
     ],
     "variants": [
       {
@@ -251,14 +251,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 186,
     "origin": "Goa & Konkan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Hand-sorted W240 medium whole cashews with a creamy crunch and uniform ivory finish.",
+    "description": "Hand-sorted W240 medium whole cashew kernels from Goa & Konkan known for their creamy crunch and uniform ivory colour. Packed in 250g, 500g & 1kg airtight pouches (6-month shelf life; store dry) for festive mithai, pulao and gifting. Allergen: Contains tree nuts (cashew).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/cashew-whole-medium.png",
+      "/images/products/cashew-whole-medium.webp",
       "/images/collections/cashew-nuts-kaju.png"
     ],
     "variants": [
@@ -309,14 +309,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 214,
     "origin": "Mangalore & Goa",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Jumbo W180 whole cashews prized for festive gifting, rich gravies, and royal hospitality.",
+    "description": "King-size W180 jumbo whole cashews from Mangalore & Goa prized for celebratory gifting, royal gravies and crisp snacking. Sealed in 250g, 500g & 1kg freshness packs with a 6-month shelf life when stored airtight. Allergen: Contains tree nuts (cashew).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/cashew-whole-small.png",
+      "/images/products/cashew-whole-small.webp",
       "/images/collections/cashew-nuts-kaju.png"
     ],
     "variants": [
@@ -368,14 +368,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 98,
     "origin": "Mangalore",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Top-tier export-grade whole cashew kernels selected for maximum crunch and buttery aroma.",
+    "description": "Select export-grade Mangalore whole cashew kernels chosen for bold size, clean ivory appearance and rich buttery aroma. Available in 250g, 500g & 1kg pouches for desserts, gifting and daily use; store sealed for up to 6 months. Allergen: Contains tree nuts (cashew).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/cashew-whole-medium.png",
+      "/images/products/cashew-whole-medium.webp",
       "/images/collections/cashew-nuts-kaju.png"
     ],
     "variants": [
@@ -426,7 +426,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 76,
     "origin": "Konkan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Clean two-piece split cashews ideal for kaju katli, pulao, halwa, and everyday cooking.",
+    "description": "Clean two-piece Konkan split cashews (Kaju Fadcha) ideal for kaju barfi, halwa, kheer, biryani and rich gravies. Hygienically sealed in 250g, 500g & 1kg pouches with a 6-month shelf life away from moisture. Allergen: Contains tree nuts (cashew).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -434,7 +434,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/cashew-nuts-kaju.png",
-      "/images/products/cashew-whole-small.png"
+      "/images/products/cashew-whole-small.webp"
     ],
     "variants": [
       {
@@ -485,7 +485,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 164,
     "origin": "Konkan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Fresh broken cashew pieces offering the same rich nutrition for smoothies, curries, and mithai.",
+    "description": "Fresh Konkan broken cashew pieces (Kaju Tukda) delivering rich cashew flavour for smoothing gravies, kaju paste, baking and sweets. Offered in 250g, 500g & 1kg value pouches; store cool and airtight (6 months shelf life). Allergen: Contains tree nuts (cashew).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -493,7 +493,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/cashew-nuts-kaju.png",
-      "/images/products/cashew-whole-medium.png"
+      "/images/products/cashew-whole-medium.webp"
     ],
     "variants": [
       {
@@ -544,14 +544,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 195,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Slow-roasted whole cashews lightly dusted with fine sea salt for guilt-free evening munching.",
+    "description": "Whole cashew kernels slow-roasted in small batches and lightly seasoned with fine salt for crisp, savoury crunch. Available in 250g, 500g & 1kg resealable pouches; keep tightly closed after opening (6 months shelf life). Allergen: Contains tree nuts (cashew).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/cashew-whole-small.png",
+      "/images/products/cashew-whole-small.webp",
       "/images/collections/cashew-nuts-kaju.png"
     ],
     "variants": [
@@ -604,7 +604,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 88,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Crunchy roasted cashews coated with freshly cracked Malabar black pepper.",
+    "description": "Crunchy slow-roasted whole cashews coated with freshly cracked Malabar black pepper and mild seasoning for bold evening snacking. Packed in 250g, 500g & 1kg pouches with 6-month shelf life when stored cool and dry. Allergen: Contains tree nuts (cashew).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -612,7 +612,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/cashew-nuts-kaju.png",
-      "/images/products/cashew-whole-medium.png"
+      "/images/products/cashew-whole-medium.webp"
     ],
     "variants": [
       {
@@ -664,7 +664,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 64,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Zesty mint-spiced roasted cashews with a refreshing herbal punch.",
+    "description": "Crispy roasted cashews tossed in refreshing dried mint (pudina) and light Indian spices for tea-time and festive serving. Supplied in 250g, 500g & 1kg airtight pouches; store away from humidity for 6 months. Allergen: Contains tree nuts (cashew).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -672,7 +672,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/cashew-nuts-kaju.png",
-      "/images/products/cashew-whole-small.png"
+      "/images/products/cashew-whole-small.webp"
     ],
     "variants": [
       {
@@ -723,7 +723,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 79,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Fiery, tangy peri-peri seasoned roasted cashews crafted for bold snack lovers.",
+    "description": "Zesty peri-peri seasoned roasted whole cashews offering smoky, tangy spice with signature cashew crunch. Available in 250g, 500g & 1kg pouches; reseal tightly after use (6-month shelf life). Allergen: Contains tree nuts (cashew).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -731,7 +731,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/cashew-nuts-kaju.png",
-      "/images/products/cashew-whole-medium.png"
+      "/images/products/cashew-whole-medium.webp"
     ],
     "variants": [
       {
@@ -782,7 +782,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 52,
     "origin": "Goa",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Traditional skin-on roasted cashews retaining natural antioxidants and earthy flavour.",
+    "description": "Traditional Goan skin-on roasted cashews with natural outer testa intact for a rustic, smoky crunch. Offered in 250g, 500g & 1kg airtight pouches; store in a cool, dry place up to 6 months. Allergen: Contains tree nuts (cashew).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -790,7 +790,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/cashew-nuts-kaju.png",
-      "/images/products/cashew-whole-small.png"
+      "/images/products/cashew-whole-small.webp"
     ],
     "variants": [
       {
@@ -841,14 +841,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 265,
     "origin": "California",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Nutritious California almonds rich in Vitamin E, protein, and dietary fibre for daily soaking.",
+    "description": "Whole California almonds with thin brown skins and a crisp bite, suited for overnight soaking, morning smoothies and everyday kitchen use. Packed in 250g, 500g & 1kg pouches; store airtight up to 6 months. Allergen: Contains tree nuts (almond).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/badam-regular.png",
+      "/images/products/badam-regular.webp",
       "/images/collections/almonds-badam.png"
     ],
     "variants": [
@@ -899,7 +899,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 118,
     "origin": "California",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Sweet, crunchy bite-sized special grade almonds packed fresh in airtight pouches.",
+    "description": "Sweet, crunchy bite-sized California special-grade almonds selected for snacking, kids' tiffins, halwas and dessert prep. Available in 250g, 500g & 1kg airtight packs with a 6-month shelf life. Allergen: Contains tree nuts (almond).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -907,7 +907,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/almonds-badam.png",
-      "/images/products/badam-regular.png"
+      "/images/products/badam-regular.webp"
     ],
     "variants": [
       {
@@ -957,14 +957,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 174,
     "origin": "California Nonpareil",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Large Nonpareil select almonds with thin skins and rich sweet nutty flavour.",
+    "description": "Bold California Nonpareil select almonds valued for uniform shape, delicate skin and mild sweet nutty taste. Ideal for gifting, soaking and sweets in 250g, 500g & 1kg pouches; store dry up to 6 months. Allergen: Contains tree nuts (almond).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/badam-regular.png",
+      "/images/products/badam-regular.webp",
       "/images/collections/almonds-badam.png"
     ],
     "variants": [
@@ -1016,7 +1016,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 131,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Oven-roasted crunchy almonds lightly tossed in rock salt for clean snacking.",
+    "description": "Oven-roasted crunchy whole almonds lightly finished with rock salt for wholesome savoury snacking without excess grease. Available in 250g, 500g & 1kg resealable pouches; keep airtight up to 6 months. Allergen: Contains tree nuts (almond).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1024,7 +1024,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/almonds-badam.png",
-      "/images/products/badam-regular.png"
+      "/images/products/badam-regular.webp"
     ],
     "variants": [
       {
@@ -1075,14 +1075,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 147,
     "origin": "Iran / Kashmir",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Authentic concave-shaped Mamra almonds renowned for high natural almond oil and brain nutrition.",
+    "description": "Authentic concave Mamra badam sourced from Iran & Kashmir, unpolished and known for naturally rich almond oil content and crunchy bite. Ideal for traditional morning soaking in 250g, 500g & 1kg packs (6-month shelf life). Allergen: Contains tree nuts (almond).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/badam-regular.png",
+      "/images/products/badam-regular.webp",
       "/images/collections/almonds-badam.png"
     ],
     "variants": [
@@ -1134,7 +1134,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 84,
     "origin": "Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Pure unpolished Mamra almonds ideal for morning soaked nutrition and kids.",
+    "description": "Pure unpolished Iranian regular-grade Mamra almonds crafted for daily soaking, vrat routines and family households. Hygienically sealed in 250g, 500g & 1kg pouches; store cool and airtight for 6 months. Allergen: Contains tree nuts (almond).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1142,7 +1142,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/almonds-badam.png",
-      "/images/products/badam-regular.png"
+      "/images/products/badam-regular.webp"
     ],
     "variants": [
       {
@@ -1192,14 +1192,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 93,
     "origin": "Iran / Kashmir",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Handpicked jumbo Mamra almonds sealed in a reusable airtight jar.",
+    "description": "Handpicked jumbo Mamra almonds from Iran & Kashmir offering rich nutty aroma and crisp bite for auspicious gifting and daily use. Packed in 250g, 500g & 1kg sealed containers (6 months shelf life). Allergen: Contains tree nuts (almond).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/badam-regular.png",
+      "/images/products/badam-regular.webp",
       "/images/collections/almonds-badam.png"
     ],
     "variants": [
@@ -1252,7 +1252,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 67,
     "origin": "California",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Paper-thin blanched almond flakes ready for kheer, mithai garnish, and baking.",
+    "description": "Uniformly sliced California blanched almond flakes ready for kheer, rasmalai, barfi, pastries and dessert garnishing. Available in 250g, 500g & 1kg moisture-lock pouches; store cool and dry up to 6 months. Allergen: Contains tree nuts (almond).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1260,7 +1260,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/almonds-badam.png",
-      "/images/products/badam-regular.png"
+      "/images/products/badam-regular.webp"
     ],
     "variants": [
       {
@@ -1311,7 +1311,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 162,
     "origin": "Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Naturally opened roasted pistachios lightly salted inside crisp shells.",
+    "description": "Naturally split Iranian roasted pistachios in crisp beige shells, lightly salted for balanced crunch. Packed in 250g, 500g & 1kg resealable pouches; store airtight to preserve crispness for 6 months. Allergen: Contains tree nuts (pistachio).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1369,7 +1369,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 129,
     "origin": "Iranian Akbari",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Extra-large Iranian pistachios with vibrant green kernels and balanced saltiness.",
+    "description": "Large-kernel Iranian Akbari roasted pistachios in open shells with vibrant green seeds and subtle roasting salt. Offered in 250g, 500g & 1kg pouches for festive bowls and gifting (6-month shelf life). Allergen: Contains tree nuts (pistachio).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1427,7 +1427,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 108,
     "origin": "Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Vibrant emerald green shelled pistachio kernels ideal for barfi, kulfi, and desserts.",
+    "description": "Unshelled, vibrant emerald green pistachio kernels from Iran ready for kulfi, badam milk, baklava, barfi and mithai garnish. Supplied in 250g, 500g & 1kg packs; refrigerate or store cool and airtight up to 6 months. Allergen: Contains tree nuts (pistachio).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1484,7 +1484,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 86,
     "origin": "Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Jumbo green pistachio kernels selected for rich colour and buttery crunch.",
+    "description": "Extra-large unsalted green pistachio kernels from Iran prized by halwais and home bakers for rich green colour and buttery flavour. Packed in 250g, 500g & 1kg freshness pouches (6-month shelf life). Allergen: Contains tree nuts (pistachio).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1541,7 +1541,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 115,
     "origin": "Peshawar / Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Aromatic sweet Pishori pistachio kernels prized by traditional confectioners.",
+    "description": "Traditional aromatic Pishori pistachio kernels from Peshawar & Iran prized in Indian mithai, shrikhand and thandai mixes. Sealed in 250g, 500g & 1kg packs; store cool and dry up to 6 months. Allergen: Contains tree nuts (pistachio).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1599,7 +1599,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 54,
     "origin": "Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Uniformly sliced green pistachio slivers for festive mithai and ice cream toppings.",
+    "description": "Fine slivered Iranian green pistachio flakes cut cleanly for instant garnishing on kheer, peda, ice cream and festive cakes. Offered in 250g, 500g & 1kg pouches; store airtight up to 6 months. Allergen: Contains tree nuts (pistachio).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1656,15 +1656,15 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 210,
     "origin": "Sangli, Maharashtra",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Golden-green sun-dried Indian raisins packed with natural sweetness and iron.",
+    "description": "Sun-dried golden-green Sangli kishmish from Maharashtra with tender bite and balanced sweetness for kheer, prasad and snacking. Available in 250g, 500g & 1kg airtight pouches (6-month shelf life; store cool and dry).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/raisins-indian.png",
-      "/images/products/raisins-indian-2.png"
+      "/images/products/raisins-indian.webp",
+      "/images/products/raisins-indian-2.webp"
     ],
     "variants": [
       {
@@ -1715,14 +1715,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 114,
     "origin": "Sangli, Maharashtra",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Plump, juicy extra-long golden raisins with zero added sugar or sulphur.",
+    "description": "Long, plump Sangli golden raisins selected for clean appearance and natural sweetness with no added sugar. Offered in 250g, 500g & 1kg moisture-lock packs; store cool and sealed for up to 6 months.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/raisins-indian-2.png",
+      "/images/products/raisins-indian-2.webp",
       "/images/collections/raisins-kismis.png"
     ],
     "variants": [
@@ -1773,7 +1773,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 138,
     "origin": "Afghanistan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Soft, honey-sweet green Afghan raisins prized for snacking and rich biryanis.",
+    "description": "Soft, honey-sweet green Afghan kishmish prized for fragrant pulao, biryani, morning oats and Panchmeva mixes. Packed in 250g, 500g & 1kg pouches; store in a cool dry place up to 6 months.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1781,7 +1781,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/raisins-kismis.png",
-      "/images/products/raisins-indian-2.png"
+      "/images/products/raisins-indian-2.webp"
     ],
     "variants": [
       {
@@ -1831,7 +1831,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 97,
     "origin": "Nashik / Afghanistan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Naturally sweet seedless jumbo black raisins rich in antioxidants and iron.",
+    "description": "Large pitted seedless black raisins from Nashik & Afghanistan with deep caramel sweetness and chewy bite. Offered in 250g, 500g & 1kg airtight packs; keep cool and dry (6-month shelf life).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1888,7 +1888,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 72,
     "origin": "Afghanistan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Traditional seeded black raisins known in Ayurveda for haemoglobin & digestion.",
+    "description": "Traditional whole seeded Afghan black raisins (Kali Kishmish) cherished for overnight soaking, household recipes and winter eating. Available in 250g, 500g & 1kg resealable pouches (6 months shelf life).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -1945,7 +1945,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 151,
     "origin": "Afghanistan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Large, meaty Afghan Munnaka soaked overnight for natural wellness and warmth.",
+    "description": "Meaty dark Afghan Munnaka (Abjosh) grapes dried naturally for simmering in milk, traditional recipes and vrat preparations. Packed in 250g, 500g & 1kg sealed pouches; store cool and dry up to 6 months.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2002,14 +2002,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 189,
     "origin": "Kashmir / Chile",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Extra-light snow-white whole walnut halves bursting with Omega-3 fatty acids.",
+    "description": "Snow-white light whole walnut halves (Akhrot Giri) from Kashmir & Chile with delicate mild flavour and crisp texture. Packed in 250g, 500g & 1kg airtight containers; refrigerate after opening for peak freshness (6-month shelf life). Allergen: Contains tree nuts (walnut).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/walnut-half-white.png",
+      "/images/products/walnut-half-white.webp",
       "/images/collections/walnuts-akhrot.png"
     ],
     "variants": [
@@ -2061,14 +2061,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 112,
     "origin": "Kashmir",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Freshly shelled crisp Kashmiri walnut halves with rich earthy taste.",
+    "description": "Freshly shelled whole Kashmiri walnut halves (Akhrot) offering rich earthy flavour for morning routines, baking and snacking. Available in 250g, 500g & 1kg resealable pouches (6-month shelf life; store cool). Allergen: Contains tree nuts (walnut).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/walnut-half.png",
+      "/images/products/walnut-half.webp",
       "/images/collections/walnuts-akhrot.png"
     ],
     "variants": [
@@ -2119,7 +2119,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 94,
     "origin": "Kashmir",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Clean broken walnut kernels perfect for brownies, smoothies, and daily brain food.",
+    "description": "Freshly shelled broken Kashmiri walnut kernels (Akhrot Tukda) suited for brownies, granola, halwa and blending. Supplied in 250g, 500g & 1kg pouches; keep tightly sealed in a cool place up to 6 months. Allergen: Contains tree nuts (walnut).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2127,7 +2127,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/walnuts-akhrot.png",
-      "/images/products/walnut-half.png"
+      "/images/products/walnut-half.webp"
     ],
     "variants": [
       {
@@ -2177,7 +2177,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 78,
     "origin": "Kashmir",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Thin-shelled Kashmiri Kagzi whole walnuts easy to crack by hand.",
+    "description": "Whole in-shell Kashmiri Kagzi walnuts with thin, easy-to-crack shells locking in fresh natural kernel crispness. Offered in 250g, 500g & 1kg bags for winter snacking and traditional gifting (6-month shelf life). Allergen: Contains tree nuts (walnut).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2185,7 +2185,7 @@ export const PRODUCTS: Product[] = [
     ],
     "images": [
       "/images/collections/walnuts-akhrot.png",
-      "/images/products/walnut-half-white.png"
+      "/images/products/walnut-half-white.webp"
     ],
     "variants": [
       {
@@ -2235,7 +2235,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 121,
     "origin": "Afghanistan / Turkey",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Naturally dried chewy figs rich in calcium, potassium, and digestive fibre.",
+    "description": "Naturally sun-dried golden-brown figs from Afghanistan & Turkey threaded cleanly with tender seeds and mild honeyed sweetness. Available in 250g, 500g & 1kg packs; store cool and airtight up to 6 months.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2292,7 +2292,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 166,
     "origin": "Afghanistan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Large soft-centre golden-brown Afghani Anjeer packed without preservatives.",
+    "description": "Large soft-centred Afghani sun-dried Anjeer rings selected for uniform size, rich caramel flavour and zero added preservatives. Sealed in 250g, 500g & 1kg pouches; store cool and dry for 6 months.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2349,7 +2349,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 89,
     "origin": "Turkey",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Soft, honeyed jumbo figs hand-selected for daily wellness and gifting.",
+    "description": "Jumbo crown-grade Turkish dried figs with soft, jammy texture suited for festive hampers, soaking in milk and gourmet platters. Packed in 250g, 500g & 1kg airtight packs (6-month shelf life).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2406,7 +2406,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 104,
     "origin": "Turkey",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Plump, naturally sun-dried pitted Turkish apricots with velvety sweetness.",
+    "description": "Plump sun-dried pitted whole Turkish apricots with velvety texture and sweet-tart taste for snacking, stews and granola. Available in 250g, 500g & 1kg airtight pouches (6 months shelf life).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2463,7 +2463,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 83,
     "origin": "Ladakh / Hunza",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Traditional dry Zardalu apricots ideal for snacking and Parsi/festive recipes.",
+    "description": "Traditional whole dried Jardalu apricots from Ladakh & Hunza with tangy-sweet fruit flavour for snacking and festive Indian recipes. Packed in 250g, 500g & 1kg pouches; store cool and dry up to 6 months.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2520,7 +2520,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 198,
     "origin": "Iran",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Melt-in-mouth soft dark Kimia dates naturally sweet and rich in instant energy.",
+    "description": "Soft, dark Iranian Kimia dates with melt-in-mouth texture and caramel sweetness for daily snacking and milkshakes. Offered in 250g, 500g & 1kg boxes/pouches; store cool (refrigerate in warm weather, 6-month shelf life).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2578,7 +2578,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 134,
     "origin": "Oman",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Ready-to-eat pitted soft dates great for smoothies, energy balls, and kids.",
+    "description": "Convenient pitted soft Oman dates ready to blend into smoothies, energy bites, date syrup and baking batters. Available in 250g, 500g & 1kg sealed pouches; store cool and dry up to 6 months.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2635,7 +2635,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 69,
     "origin": "Saudi / UAE",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Chewy caramel-sweet red dates conveniently pitted for daily snacking.",
+    "description": "Chewy, caramel-rich pitted red khajur dates from Saudi & UAE origins for quick snacking and traditional desserts. Packed cleanly in 250g, 500g & 1kg packs with a 6-month shelf life.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2692,7 +2692,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 145,
     "origin": "Medina",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Authentic soft dark Ajwa dates prized for their delicate prune-like richness.",
+    "description": "Authentic soft dark Ajwa dates from Medina prized for their subtle prune-like caramel flavour and rich texture. Offered in 250g, 500g & 1kg hygienic packs; store cool and airtight up to 6 months.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2749,7 +2749,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 87,
     "origin": "Saudi Arabia",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Slender, mildly sweet chewy Mabroom dates packed in hygienic boxes.",
+    "description": "Slender, firm-chewy Saudi Mabroom dates with mild natural sweetness and neat finish suited for gifting and post-meal bites. Available in 250g, 500g & 1kg sealed packs (6-month shelf life).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2806,7 +2806,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 109,
     "origin": "Rajasthan / Gujarat",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Traditional sun-dried yellow dates full of iron and natural warmth.",
+    "description": "Sun-dried golden whole Indian Kharik (Chhuhara) from Rajasthan & Gujarat used in winter milk, panjiri and auspicious pooja offerings. Supplied in 250g, 500g & 1kg pouches; keep dry up to 6 months.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2862,7 +2862,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 61,
     "origin": "India",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Pitted dry date pieces ready to simmer in warm milk or grind into powder.",
+    "description": "Pitted sun-dried yellow Kharik pieces cut for effortless simmering in warm milk or grinding into kharik powder for laddus and halwas. Available in 250g, 500g & 1kg packs (6-month shelf life).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2919,7 +2919,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 176,
     "origin": "Pampore, Kashmir",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "100% pure Kashmiri Mongra saffron threads with deep crimson aroma and zero artificial dye.",
+    "description": "Pure A++ crimson Kashmiri Mongra saffron stigmas from Pampore with deep floral aroma and natural golden-saffron infusion. Packed airtight in 1g, 2g & 5g containers for prasad, kheer, biryani and rasmalai (store away from light).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -2976,14 +2976,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 119,
     "origin": "Idukki, Kerala",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Aromatic bold 8mm green cardamom pods bursting with essential oils.",
+    "description": "Bold 8mm green Idukki cardamom pods from Kerala hand-sorted for strong natural aroma in masala chai, kheer, biryani and festive sweets. Offered in 250g, 500g & 1kg aroma-lock pouches (6-month shelf life).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/cardamom-elaichi.png",
+      "/images/products/cardamom-elaichi.webp",
       "/images/collections/cardamom-elaichi.png"
     ],
     "variants": [
@@ -3034,14 +3034,14 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 74,
     "origin": "Madhya Pradesh",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Delicate nutty chironji seeds essential for shrikhand, kheer, and festive sweets.",
+    "description": "Clean, delicate Chironji seeds sourced from Madhya Pradesh for traditional kheer, shrikhand, Panchmeva and festive barfi toppings. Available in 250g, 500g & 1kg pouches; store cool and airtight up to 6 months.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
       "Resealable Food-Grade Freshness Pouch"
     ],
     "images": [
-      "/images/products/charoli.png",
+      "/images/products/charoli.webp",
       "/images/collections/charoli.png"
     ],
     "variants": [
@@ -3092,7 +3092,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 66,
     "origin": "Turkey",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Crisp whole Turkish hazelnuts perfect for praline, spreads, and keto snacking.",
+    "description": "Crisp roasted whole Turkish hazelnuts with warm nutty flavour suited for chocolate spreads, praline, desserts and everyday munching. Available in 250g, 500g & 1kg airtight packs (6 months shelf life). Allergen: Contains tree nuts (hazelnut).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3148,7 +3148,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 58,
     "origin": "USA",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Buttery sweet whole pecan halves rich in heart-healthy monounsaturated fats.",
+    "description": "Buttery, gently sweet whole USA pecan halves valued for pies, tarts, toasted salads and crisp daily snacking. Sealed in 250g, 500g & 1kg freshness pouches; keep cool and airtight up to 6 months. Allergen: Contains tree nuts (pecan).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3204,7 +3204,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 51,
     "origin": "Australia",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Creamy, velvety Australian macadamia kernels for luxury snacking.",
+    "description": "Whole Australian macadamia kernels with rich, velvety crunch suited for gourmet baking, cookies and luxury hampers. Offered in 250g, 500g & 1kg sealed pouches; store cool and dry up to 6 months. Allergen: Contains tree nuts (macadamia).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3260,7 +3260,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 92,
     "origin": "Kinnaur / Afghanistan",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Rare Himalayan & Afghan roasted pine nuts with delicate resinous sweetness.",
+    "description": "Rare roasted Himalayan & Afghan Chilgoza pine nuts prized for delicate buttery crunch and subtle pine aroma. Available in 250g, 500g & 1kg packs; keep airtight in a cool dry place (6-month shelf life). Allergen: Contains tree nuts (pine nut).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3317,7 +3317,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 154,
     "origin": "AwadhMewa Signature Blend",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Signature blend of California almonds, W240 cashews, green raisins, pistachio & black grapes.",
+    "description": "Awadh Mewa signature Panchmeva-style dry fruit mix blending California almonds, W240 cashews, golden kishmish, pistachio kernels & black raisins. Packed in 250g, 500g & 1kg pouches (6-month shelf life). Allergen: Contains tree nuts.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3374,7 +3374,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 127,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Crunchy five-nut dry fruit medley lightly tossed in aromatic Indian spices.",
+    "description": "Savory Panchratna spiced mix of five dry fruits and nuts lightly tossed in aromatic Indian spices for festive serving and evening crunch. Offered in 250g, 500g & 1kg resealable pouches (6-month shelf life). Allergen: Contains tree nuts.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3433,7 +3433,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 111,
     "origin": "AwadhMewa Kitchen",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Dry-roasted lightly salted mix of almonds, cashews, pistachios, and walnuts.",
+    "description": "Oven-roasted mix of almonds, cashews, pistachios and walnuts lightly seasoned with salt for convenient everyday snacking. Available in 250g, 500g & 1kg pouches; store tightly closed up to 6 months. Allergen: Contains tree nuts.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3491,7 +3491,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 88,
     "origin": "USA",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Tangy-sweet ruby whole cranberries great for salads, trail mixes, and baking.",
+    "description": "Whole ruby-red dried cranberries from USA with bright sweet-tangy flavour suited for trail mixes, oats, baking and festive desserts. Sealed in 250g, 500g & 1kg pouches; store cool and dry up to 6 months.",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",
@@ -3548,7 +3548,7 @@ export const PRODUCTS: Product[] = [
     "reviewCount": 73,
     "origin": "USA",
     "shelfLife": "6 Months (Airtight Pack)",
-    "description": "Juicy whole dried blueberries loaded with natural antioxidants.",
+    "description": "Whole juicy USA dried blueberries packed fresh for breakfast bowls, yogurts, bakery batters and trail blends. Available in 250g, 500g & 1kg airtight pouches (6-month shelf life away from heat).",
     "highlights": [
       "100% Natural & Hygienically Packed",
       "Hand-Sorted Shuddh AwadhMewa Grade",

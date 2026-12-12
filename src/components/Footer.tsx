@@ -48,7 +48,7 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-[13px] text-white/80">
               <li>
-                <Link href="/collections/dry-fruits" className="hover:text-[#FECC09] transition-colors">
+                <Link href="/" className="hover:text-[#FECC09] transition-colors">
                   All Dry Fruits
                 </Link>
               </li>

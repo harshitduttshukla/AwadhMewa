@@ -1,7 +1,15 @@
+import { notFound } from "next/navigation";
 import { MarketplaceView } from "@/components/MarketplaceView";
 import { COLLECTIONS } from "@/data/catalog";
-import { getCollectionByHandle } from "@/lib/catalog-service";
-import { breadcrumbSchema, collectionCanonicalPath, collectionMetadata, collectionPath, jsonLd } from "@/lib/seo";
+import { getCollectionByHandle, queryProducts } from "@/lib/catalog-service";
+import {
+  breadcrumbSchema,
+  collectionCanonicalPath,
+  collectionMetadata,
+  collectionPath,
+  collectionSchema,
+  jsonLd,
+} from "@/lib/seo";
 
 interface CollectionPageProps {
   params: Promise<{ handle: string }>;
@@ -15,13 +23,16 @@ export async function generateStaticParams() {
   return COLLECTIONS.map((col) => ({ handle: col.handle }));
 }
 
-export async function generateMetadata({ params, searchParams }: CollectionPageProps) {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: CollectionPageProps) {
   const { handle } = await params;
   const collection = getCollectionByHandle(handle);
   if (!collection) {
     return {
-      title: "Dry Fruits Collection | Awadh Mewa",
-      robots: { index: false, follow: true },
+      title: "Collection Not Found | Awadh Mewa",
+      robots: { index: false, follow: false },
     };
   }
   const query = await searchParams;
@@ -32,24 +43,41 @@ export async function generateMetadata({ params, searchParams }: CollectionPageP
   return collectionMetadata(collection, noindex);
 }
 
-export default async function CollectionPage({ params, searchParams }: CollectionPageProps) {
+export default async function CollectionPage({
+  params,
+  searchParams,
+}: CollectionPageProps) {
   const { handle } = await params;
   const collection = getCollectionByHandle(handle);
+  if (!collection) notFound();
+
   const { q } = await searchParams;
+  const collectionProducts = queryProducts({ collection: handle });
 
   return (
     <>
-      {collection && collectionCanonicalPath(handle) !== "/" && (
+      {collectionCanonicalPath(handle) !== "/" && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={jsonLd(breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Collections", path: collectionPath("dry-fruits") },
-            { name: collection.title, path: collectionPath(handle) },
-          ]))}
+          dangerouslySetInnerHTML={jsonLd(
+            breadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Dry Fruits", path: "/" },
+              { name: collection.title, path: collectionPath(handle) },
+            ])
+          )}
         />
       )}
-      <MarketplaceView initialCollection={handle || "dry-fruits"} initialSearch={q ?? ""} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(
+          collectionSchema(collection, collectionProducts)
+        )}
+      />
+      <MarketplaceView
+        initialCollection={handle || "dry-fruits"}
+        initialSearch={q ?? ""}
+      />
     </>
   );
 }

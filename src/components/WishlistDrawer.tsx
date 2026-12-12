@@ -91,6 +91,7 @@ export function WishlistDrawer() {
                         </Link>
                         <button
                           type="button"
+                          aria-label={`Remove ${product.title} from wishlist`}
                           onClick={() =>
                             toggleWishlist(product.handle, product.title)
                           }

@@ -18,6 +18,7 @@ import { Product } from "@/types/catalog";
 import { PRODUCTS, STORE_INFO } from "@/data/catalog";
 import { useStore } from "@/context/StoreContext";
 import { formatInr, getDiscountPercent, isCutoutImage } from "@/lib/format";
+import { productAltText } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
@@ -59,12 +60,12 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
       <main className="flex-1">
         {/* Breadcrumb */}
         <div className="bg-[#FBF6EE] border-b border-[#EFE7DA]">
-          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-1.5 text-xs text-[#857B70] overflow-x-auto whitespace-nowrap">
+          <nav aria-label="Breadcrumb" className="max-w-[1480px] mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-1.5 text-xs text-[#857B70] overflow-x-auto whitespace-nowrap">
             <Link href="/" className="hover:text-[#8D2626]">
               Home
             </Link>
             <span>/</span>
-            <Link href="/collections/dry-fruits" className="hover:text-[#8D2626]">
+            <Link href="/" className="hover:text-[#8D2626]">
               Dry Fruits
             </Link>
             <span>/</span>
@@ -76,7 +77,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             </Link>
             <span>/</span>
             <span className="text-[#8D2626] font-semibold">{product.title}</span>
-          </div>
+          </nav>
         </div>
 
         {/* Main Product Single */}
@@ -98,7 +99,19 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 )}
                 <img
                   src={product.images[imageIdx] ?? product.images[0]}
-                  alt={product.title}
+                  alt={productAltText(product)}
+                  width={
+                    isCutoutImage(product.images[imageIdx] ?? product.images[0])
+                      ? 500
+                      : 756
+                  }
+                  height={
+                    isCutoutImage(product.images[imageIdx] ?? product.images[0])
+                      ? 500
+                      : 1344
+                  }
+                  fetchPriority="high"
+                  decoding="sync"
                   className={`w-full h-full ${
                     isCutoutImage(product.images[imageIdx] ?? product.images[0])
                       ? "object-contain p-8 sm:p-12"
@@ -112,6 +125,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                     <button
                       key={img}
                       type="button"
+                      aria-label={`View image ${i + 1} of ${product.title}`}
                       onClick={() => setImageIdx(i)}
                       className={`w-20 h-24 rounded-2xl bg-[#FBF6EE] border-2 overflow-hidden transition ${
                         i === imageIdx
@@ -122,6 +136,9 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                       <img
                         src={img}
                         alt=""
+                        width={isCutoutImage(img) ? 500 : 756}
+                        height={isCutoutImage(img) ? 500 : 1344}
+                        decoding="async"
                         className={`w-full h-full ${
                           isCutoutImage(img)
                             ? "object-contain p-2 bg-white"
@@ -216,6 +233,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 <div className="flex items-center justify-between w-32 h-12 px-2 rounded-full border border-[#e6dccb] bg-[#FBF6EE]">
                   <button
                     type="button"
+                    aria-label="Decrease quantity"
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
                     className="w-8 h-8 rounded-full bg-white flex items-center justify-center hover:bg-[#8D2626] hover:text-white transition"
                   >
@@ -224,6 +242,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   <span className="text-base font-bold tabular-nums">{qty}</span>
                   <button
                     type="button"
+                    aria-label="Increase quantity"
                     onClick={() => setQty((q) => Math.min(20, q + 1))}
                     className="w-8 h-8 rounded-full bg-white flex items-center justify-center hover:bg-[#8D2626] hover:text-white transition"
                   >

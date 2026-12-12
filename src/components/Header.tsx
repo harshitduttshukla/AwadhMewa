@@ -395,9 +395,14 @@ export function Header({
                     className="flex"
                     onMouseEnter={() => setMegaOpen(hasMega)}
                   >
-                    <button
-                      type="button"
-                      onClick={() => navigateCategory(nav.handle)}
+                    <Link
+                      href={nav.handle === "dry-fruits" ? "/" : `/collections/${nav.handle}`}
+                      onClick={(e) => {
+                        if (onSelectCollection) {
+                          e.preventDefault();
+                          navigateCategory(nav.handle);
+                        }
+                      }}
                       className={`relative flex items-center gap-1.5 h-[46px] text-[12px] xl:text-[12.5px] font-medium tracking-[0.04em] uppercase whitespace-nowrap transition-colors ${
                         isActive || (hasMega && megaOpen)
                           ? "text-[#8D2626]"
@@ -424,7 +429,7 @@ export function Header({
                             : "scale-x-0"
                         }`}
                       />
-                    </button>
+                    </Link>
                   </li>
                 );
               })}
@@ -446,42 +451,63 @@ export function Header({
                         Dry Fruits &amp; Premium Nuts
                       </h3>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => navigateCategory("dry-fruits")}
+                    <Link
+                      href="/"
+                      onClick={(e) => {
+                        if (onSelectCollection) {
+                          e.preventDefault();
+                          navigateCategory("dry-fruits");
+                        }
+                      }}
                       className="inline-flex items-center gap-2 text-[13px] font-medium text-[#8D2626] border border-[#8D2626]/25 rounded-full px-4 py-2 hover:bg-[#8D2626] hover:text-white transition-colors"
                     >
                       <span>View All 59 Products</span>
                       <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                    </Link>
                   </div>
 
                   <ul className="columns-3 gap-9">
                     {NAV_CATEGORIES[0].megaLinks.map((sub) => (
                       <li key={sub.handle} className="break-inside-avoid">
-                        <button
-                          type="button"
-                          onClick={() => navigateCategory(sub.handle)}
+                        <Link
+                          href={sub.handle === "dry-fruits" ? "/" : `/collections/${sub.handle}`}
+                          onClick={(e) => {
+                            if (onSelectCollection) {
+                              e.preventDefault();
+                              navigateCategory(sub.handle);
+                            } else {
+                              setMegaOpen(false);
+                            }
+                          }}
                           className="group flex items-center gap-2.5 py-1.5 text-[14px] text-[#2b2b2b] hover:text-[#8D2626] hover:translate-x-1 transition-all text-left"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-[#FECC09] opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all shrink-0" />
                           <span>{sub.label}</span>
-                        </button>
+                        </Link>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 {NAV_CATEGORIES[0].promo && (
-                  <button
-                    type="button"
-                    onClick={() => navigateCategory("dry-fruits")}
+                  <Link
+                    href="/"
+                    onClick={(e) => {
+                      if (onSelectCollection) {
+                        e.preventDefault();
+                        navigateCategory("dry-fruits");
+                      } else {
+                        setMegaOpen(false);
+                      }
+                    }}
                     className="group flex flex-col rounded-[14px] overflow-hidden border border-[#EFE7DA] text-left text-white bg-[#6E1C1C]"
                   >
                     <div className="relative w-full aspect-[4/3] bg-white p-3 flex items-center justify-center overflow-hidden">
                       <img
                         src={NAV_CATEGORIES[0].promo.image}
                         alt={NAV_CATEGORIES[0].promo.title}
+                        width={300}
+                        height={300}
                         className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
@@ -501,7 +527,7 @@ export function Header({
                         Shop now <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
-                  </button>
+                  </Link>
                 )}
               </div>
             </div>
@@ -546,24 +572,38 @@ export function Header({
                 {mobileSubOpen && NAV_CATEGORIES[0].megaLinks && (
                   <div className="bg-[#FBF8F2] px-5 pb-4 pt-1 grid grid-cols-2 gap-x-3 gap-y-1">
                     {NAV_CATEGORIES[0].megaLinks.map((sub) => (
-                      <button
+                      <Link
                         key={sub.handle}
-                        type="button"
-                        onClick={() => navigateCategory(sub.handle)}
+                        href={sub.handle === "dry-fruits" ? "/" : `/collections/${sub.handle}`}
+                        onClick={(e) => {
+                          if (onSelectCollection) {
+                            e.preventDefault();
+                            navigateCategory(sub.handle);
+                          } else {
+                            setMobileDrawerOpen(false);
+                          }
+                        }}
                         className="text-left py-1.5 text-[13.5px] text-[#333] hover:text-[#8D2626]"
                       >
                         {sub.label}
-                      </button>
+                      </Link>
                     ))}
                   </div>
                 )}
               </div>
 
               {NAV_CATEGORIES.slice(1).map((nav) => (
-                <button
+                <Link
                   key={nav.handle}
-                  type="button"
-                  onClick={() => navigateCategory(nav.handle)}
+                  href={`/collections/${nav.handle}`}
+                  onClick={(e) => {
+                    if (onSelectCollection) {
+                      e.preventDefault();
+                      navigateCategory(nav.handle);
+                    } else {
+                      setMobileDrawerOpen(false);
+                    }
+                  }}
                   className="w-full flex items-center justify-between px-5 py-3.5 text-[13px] font-medium tracking-[0.06em] uppercase text-[#1C1C1C] hover:text-[#8D2626]"
                 >
                   <span>{nav.label}</span>
@@ -572,7 +612,7 @@ export function Header({
                       {nav.badge}
                     </span>
                   )}
-                </button>
+                </Link>
               ))}
             </div>
 

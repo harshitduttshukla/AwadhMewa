@@ -1,14 +1,41 @@
 import { MarketplaceView } from "@/components/MarketplaceView";
-import { BRAND_ASSETS } from "@/data/catalog";
-import { storefrontMetadata } from "@/lib/seo";
+import { BRAND_ASSETS, COLLECTIONS, PRODUCTS } from "@/data/catalog";
+import {
+  collectionSchema,
+  jsonLd,
+  organizationSchema,
+  storefrontMetadata,
+  websiteSchema,
+} from "@/lib/seo";
 
 export const metadata = storefrontMetadata({
-  title: "Awadh Mewa",
-  description: "Buy dry fruits online from Awadh Mewa. Browse almonds, cashews, pistachios, figs, dates and more and order through WhatsApp.",
+  title: "Buy Dry Fruits Online in India | Awadh Mewa",
+  description:
+    "Shop California & Mamra almonds, Goan cashews, Iranian pista, Kashmiri walnuts, figs, dates & saffron at Awadh Mewa in 250g, 500g & 1kg packs.",
   path: "/",
   image: BRAND_ASSETS.promoDryFruits,
+  includeBrandInTitle: false,
 });
 
 export default function HomePage() {
-  return <MarketplaceView initialCollection="dry-fruits" />;
+  const allDryFruitsCol = COLLECTIONS[0];
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(organizationSchema())}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(websiteSchema())}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(
+          collectionSchema(allDryFruitsCol, PRODUCTS)
+        )}
+      />
+      <MarketplaceView initialCollection="dry-fruits" isHomepage />
+    </>
+  );
 }

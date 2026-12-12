@@ -223,6 +223,7 @@ export function CartDrawer() {
                       <div className="flex items-center gap-1 rounded-full bg-[#FBF6EE] border border-[#e6dccb] px-1 py-0.5">
                         <button
                           type="button"
+                          aria-label={`Decrease quantity of ${item.title}`}
                           onClick={() =>
                             updateQty(item.variantId, item.quantity - 1)
                           }
@@ -235,6 +236,7 @@ export function CartDrawer() {
                         </span>
                         <button
                           type="button"
+                          aria-label={`Increase quantity of ${item.title}`}
                           onClick={() =>
                             updateQty(item.variantId, item.quantity + 1)
                           }

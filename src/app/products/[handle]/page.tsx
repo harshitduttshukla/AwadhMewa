@@ -26,7 +26,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const crumbs = [
     { name: "Home", path: "/" },
-    { name: "Dry Fruits", path: collectionPath("dry-fruits") },
+    { name: "Dry Fruits", path: "/" },
     ...(product.categoryHandle !== "dry-fruits"
       ? [{ name: product.category, path: collectionPath(product.categoryHandle) }]
       : []),

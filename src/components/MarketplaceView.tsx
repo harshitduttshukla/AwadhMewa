@@ -39,6 +39,7 @@ import { ToastNotification } from "@/components/ToastNotification";
 interface MarketplaceViewProps {
   initialCollection?: string;
   initialSearch?: string;
+  isHomepage?: boolean;
 }
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "rating" | "discount";
@@ -65,6 +66,7 @@ const PRICE_RANGES: { key: PriceRangeKey; label: string; min?: number; max?: num
 export function MarketplaceView({
   initialCollection = "dry-fruits",
   initialSearch = "",
+  isHomepage = false,
 }: MarketplaceViewProps) {
   const [selectedCollection, setSelectedCollection] = useState(initialCollection);
   const [searchQuery, setSearchQuery] = useState(initialSearch);
@@ -168,9 +170,10 @@ export function MarketplaceView({
             const active = selectedCollection === col.handle;
             return (
               <li key={col.handle}>
-                <button
-                  type="button"
-                  onClick={() => {
+                <Link
+                  href={col.handle === "dry-fruits" ? "/" : `/collections/${col.handle}`}
+                  onClick={(e) => {
+                    e.preventDefault();
                     setSelectedCollection(col.handle);
                     setMobileFiltersOpen(false);
                   }}
@@ -190,7 +193,7 @@ export function MarketplaceView({
                   >
                     {col.productCount}
                   </span>
-                </button>
+                </Link>
               </li>
             );
           })}
@@ -287,13 +290,13 @@ export function MarketplaceView({
         {/* Breadcrumb Bar */}
         <div className="bg-[#FBF6EE] border-b border-[#EFE7DA]">
           <div className="max-w-[1480px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 text-xs text-[#857B70]">
-            <nav className="flex items-center gap-1.5 truncate">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 truncate">
               <Link href="/" className="hover:text-[#8D2626] font-medium">
                 Home
               </Link>
               <span>/</span>
               <Link
-                href="/collections/dry-fruits"
+                href="/"
                 onClick={(e) => {
                   e.preventDefault();
                   setSelectedCollection("dry-fruits");
@@ -326,12 +329,20 @@ export function MarketplaceView({
             <a href="#catalog-grid" className="block">
               <img
                 src={BRAND_ASSETS.heroBanner}
-                alt="AwadhMewa Sacred Purity Dry Fruits & Panchmeva Collection"
+                alt="Awadh Mewa dry fruits and Panchmeva collection pouches — California almonds, Goan cashews, Iranian pista, figs, black dates and golden raisins"
+                width={1344}
+                height={756}
+                fetchPriority="high"
+                decoding="sync"
                 className="hidden md:block w-full h-auto max-h-[540px] object-contain mx-auto"
               />
               <img
                 src={BRAND_ASSETS.mobileHeroBanner}
-                alt="AwadhMewa Sacred Purity Dry Fruits & Panchmeva Collection"
+                alt="Awadh Mewa dry fruits and Panchmeva collection pouches — almonds, cashews, pistachios, figs, dates and raisins"
+                width={692}
+                height={756}
+                fetchPriority="high"
+                decoding="sync"
                 className="md:hidden w-full h-auto max-h-[380px] object-contain mx-auto"
               />
             </a>
@@ -349,7 +360,9 @@ export function MarketplaceView({
                   </span>
                 </div>
                 <h1 className="text-xl sm:text-3xl font-extrabold leading-tight tracking-tight">
-                  {activeColObj.title}
+                  {isHomepage && selectedCollection === "dry-fruits"
+                    ? "Buy Dry Fruits Online in India"
+                    : activeColObj.title}
                 </h1>
                 <p className="text-xs sm:text-sm text-white/85 mt-0.5">
                   {activeColObj.description}
@@ -463,10 +476,11 @@ export function MarketplaceView({
             {COLLECTIONS.map((col) => {
               const active = selectedCollection === col.handle;
               return (
-                <button
+                <Link
                   key={col.handle}
-                  type="button"
-                  onClick={() => {
+                  href={col.handle === "dry-fruits" ? "/" : `/collections/${col.handle}`}
+                  onClick={(e) => {
+                    e.preventDefault();
                     setSelectedCollection(col.handle);
                     const el = document.getElementById("catalog-grid");
                     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -480,8 +494,11 @@ export function MarketplaceView({
                   <div className="relative aspect-square w-full bg-white p-3 overflow-hidden">
                     <img
                       src={col.image}
-                      alt={col.title}
+                      alt={`${col.title} — ${col.subtitle} | Awadh Mewa`}
+                      width={300}
+                      height={300}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                     />
                     <span
@@ -515,7 +532,7 @@ export function MarketplaceView({
                       }`}
                     />
                   </div>
-                </button>
+                </Link>
               );
             })}
           </div>
@@ -724,7 +741,11 @@ export function MarketplaceView({
             <div className="bg-[#FBF6EE] p-4 sm:p-5 flex items-center justify-center border-t md:border-t-0 md:border-l border-[#EFE7DA]">
               <img
                 src={BRAND_ASSETS.mobileHeroBanner}
-                alt="AwadhMewa Premium Quality Dry Fruits & Pooja Gifting"
+                alt="Awadh Mewa Festive Dry Fruit Hampers and Panchmeva Pooja Pouches"
+                width={692}
+                height={756}
+                loading="lazy"
+                decoding="async"
                 className="w-full max-h-[280px] object-contain rounded-2xl shadow-sm"
               />
             </div>

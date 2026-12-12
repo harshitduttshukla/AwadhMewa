@@ -6,6 +6,7 @@ import { Check, Eye, Heart, Minus, Plus, Star } from "lucide-react";
 import { Product } from "@/types/catalog";
 import { useStore } from "@/context/StoreContext";
 import { formatInr, getDiscountPercent, isCutoutImage } from "@/lib/format";
+import { productAltText } from "@/lib/seo";
 
 interface ProductCardProps {
   product: Product;
@@ -54,8 +55,11 @@ export function ProductCard({ product }: ProductCardProps) {
         >
           <img
             src={product.images[0]}
-            alt={product.title}
+            alt={productAltText(product)}
+            width={primaryIsCutout ? 500 : 756}
+            height={primaryIsCutout ? 500 : 1344}
             loading="lazy"
+            decoding="async"
             className={`w-full h-full transition-all duration-700 ${
               primaryIsCutout
                 ? "object-contain p-5"
@@ -69,8 +73,12 @@ export function ProductCard({ product }: ProductCardProps) {
           {hasAltImg && (
             <img
               src={product.images[1]}
-              alt={`${product.title} alternate view`}
+              alt=""
+              aria-hidden="true"
+              width={altIsCutout ? 500 : 756}
+              height={altIsCutout ? 500 : 1344}
               loading="lazy"
+              decoding="async"
               className={`absolute inset-0 w-full h-full opacity-0 scale-100 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-700 ${
                 altIsCutout
                   ? "object-contain p-5 bg-white"

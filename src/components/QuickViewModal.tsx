@@ -180,6 +180,7 @@ export function QuickViewModal() {
             <div className="flex items-center justify-between w-28 h-11 px-2 rounded-full border border-[#e6dccb] bg-[#FBF6EE]">
               <button
                 type="button"
+                aria-label="Decrease quantity"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
                 className="w-7 h-7 rounded-full bg-white flex items-center justify-center hover:bg-[#8D2626] hover:text-white transition"
               >
@@ -188,6 +189,7 @@ export function QuickViewModal() {
               <span className="text-sm font-bold">{qty}</span>
               <button
                 type="button"
+                aria-label="Increase quantity"
                 onClick={() => setQty((q) => Math.min(20, q + 1))}
                 className="w-7 h-7 rounded-full bg-white flex items-center justify-center hover:bg-[#8D2626] hover:text-white transition"
               >
